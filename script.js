@@ -33,6 +33,205 @@ const STATE_LORE = {
   ]
 };
 
+const CHARTER_CHAPTERS = [
+  {
+    num: "ГЛАВА I",
+    title: "Общие положения и преемственность",
+    articles: [
+      {
+        head: "Статья 1. Правовой статус",
+        text: "Федеральное Управление Ларвинии является единственным законным правопреемником довоенного правительства Ларвинии, действующим на основании чрезвычайного протокола о преемственности власти вплоть до восстановления конституционного порядка на поверхности."
+      },
+      {
+        head: "Статья 2. Территория действия",
+        text: "До выхода гражданской администрации на внешние рубежи юрисдикция Управления распространяется на все ярусы Государственного резервного комплекса ГРК-01, его технические узлы и закреплённый за ним личный состав."
+      },
+      {
+        head: "Статья 3. Государственные символы и архив",
+        text: "Довоенная конституция, государственная печать, герб и фонды Национального архива объявляются неприкосновенным достоянием. Их утрата, порча или подделка приравниваются к тяжкому преступлению против государства."
+      }
+    ]
+  },
+  {
+    num: "ГЛАВА II",
+    title: "Государственный совет и ведомства",
+    articles: [
+      {
+        head: "Статья 4. Председатель Государственного совета",
+        text: "Высшее должностное лицо комплекса — Председатель Государственного совета, исполняющий обязанности Президента Ларвинии. Председатель подписывает распоряжения, координирует ведомства и представляет Управление во внешних переговорах."
+      },
+      {
+        head: "Статья 5. Коллегиальность решений",
+        text: "Вопросы изменения пайковых норм, открытия гермошлюза, снаряжения экспедиций и введения чрезвычайных мер подлежат рассмотрению на заседании Государственного совета. Единоличное подчинение всех ведомств одному органу без решения Совета запрещается."
+      },
+      {
+        head: "Статья 6. Подчинённость министерств",
+        text: "Министерство обороны, МВД, Министерство экономики, Министерство науки и Национальный архив действуют строго в пределах своей компетенции и не вправе присваивать полномочия смежных ведомств."
+      }
+    ]
+  },
+  {
+    num: "ГЛАВА III",
+    title: "Режим секретности и охрана периметра",
+    articles: [
+      {
+        head: "Статья 7. Гермошлюз уровня -1",
+        text: "Открытие внешнего шлюза ГРК-01 допускается исключительно по письменному ордеру за подписью Председателя Госсовета и представителя Министерства обороны. Самовольный выход на поверхность влечёт немедленное задержание."
+      },
+      {
+        head: "Статья 8. Внутренний порядок",
+        text: "Ношение боевого оружия внутри жилого сектора и крыла министерств разрешено только дежурному караулу Службы безопасности. Все единицы стрелкового вооружения подлежат поштучному учёту в арсенале уровня -1."
+      },
+      {
+        head: "Статья 9. Защита архивных данных",
+        text: "Копирование схем довоенных объектов, координат посольств и списков убежищ без допуска категории «А» строго воспрещается."
+      }
+    ]
+  },
+  {
+    num: "ГЛАВА IV",
+    title: "Права и обязанности граждан ГРК-01",
+    articles: [
+      {
+        head: "Статья 10. Учёт и трудовая повинность",
+        text: "Каждый совершеннолетний житель комплекса состоит на учёте МВД и несёт трудовую или служебную обязанность согласно своей квалификации. Освобождение от дежурств допускается только по заключению медицинского блока."
+      },
+      {
+        head: "Статья 11. Гарантии обеспечения",
+        text: "Управление гарантирует каждому из 320 жителей место в жилом секторе, установленный продовольственный и водный паёк, защиту периметра и медицинскую помощь в пределах наличных запасов."
+      },
+      {
+        head: "Статья 12. Свобода мнений в аппарате",
+        text: "Выдвижение проектов реформ и политических инициатив допускается в рамках совещаний и установленных процедур. Саботаж систем жизнеобеспечения, захват помещений и подстрекательство караула к неповиновению преследуются по законам чрезвычайного времени."
+      }
+    ]
+  },
+  {
+    num: "ГЛАВА V",
+    title: "Учёт ресурсов и технический резерв",
+    articles: [
+      {
+        head: "Статья 13. Нормирование запасов",
+        text: "Продовольствие, Стимуляторы, Антирадин и ремонтные материалы распределяются Министерством экономики по утверждённым ведомостям. Накопление неучтённых излишков и подпольный обмен внутри бункера запрещены."
+      },
+      {
+        head: "Статья 14. Довоенные детали и автоматика",
+        text: "Детали категории ++, а также исправные узлы Протектронов и Мистеров Помощников относятся к стратегическому резерву. Их списание и разборка производятся только комиссией Министерства науки и Минэкономики."
+      },
+      {
+        head: "Статья 15. Энергетическая дисциплина",
+        text: "В жилом и административном ярусах действует режим экономии электропитания. Приоритет подачи энергии всегда сохраняется за фильтрацией воздуха, водоочисткой, медотсеком и гермошлюзом."
+      }
+    ]
+  },
+  {
+    num: "ГЛАВА VI",
+    title: "Внешние экспедиции и контакты",
+    articles: [
+      {
+        head: "Статья 16. Снаряжение вылазок",
+        text: "Любая разведывательно-снабженческая группа обязана пройти медосмотр, инструктаж СБ и получить опись выданного снаряжения. По возвращении весь состав проходит обязательную дезактивацию в шлюзе-01."
+      },
+      {
+        head: "Статья 17. Взаимодействие с поверхностью",
+        text: "Сотрудникам запрещается раскрывать точное расположение комплекса и его численность посторонним лицам до особого распоряжения Государственного совета."
+      },
+      {
+        head: "Статья 18. Пересмотр Устава",
+        text: "Настоящий Временный устав действует до созыва полномочного общегосударственного органа либо утверждения новой редакции большинством в две трети Государственного совета."
+      }
+    ]
+  }
+];
+
+const NOTEBOOK_ENTRIES = [
+  {
+    id: "n1",
+    date: "14.10 // СМЕНА В АРХИВЕ",
+    title: "Разлад после совещания",
+    paragraphs: [
+      "Опять спорили в зале Госсовета до самой смены караула. Старики из Союза возрождения притащили довоенную карту дорог и требуют готовить администрацию чуть ли не к следующему месяцу.",
+      "Военные только смеются. У них на КПП всего шестьдесят пять человек на весь бункер, из которых часть постоянно на постах. Андрей Валентайн сидел тихо, выслушал всех и перенёс голосование. Сколько ещё он сможет тянуть этот баланс — непонятно."
+    ],
+    stamp: "ЛИЧНАЯ ПОМЕТКА // НЕ ПОДШИВАТЬ"
+  },
+  {
+    id: "n2",
+    date: "22.10 // УРОВЕНЬ -3",
+    title: "Фильтры и детали++",
+    paragraphs: [
+      "Спускался в ремонтные цеха за старыми актами списания. Техники мрачные: из ржавого лома они ещё вытачивают детали+, но на теплообменнике нужен родной довоенный клапан. Без вылазки на поверхность его просто негде взять.",
+      "В коридоре видел, как двое из Директората шептались с инженерами. Говорят, если совет и дальше будет тонуть в бумагах, управление надо забирать профильным ведомствам."
+    ],
+    stamp: "ПРОВЕРИТЬ ОПИСЬ СКЛАДА №4"
+  },
+  {
+    id: "n3",
+    date: "03.11 // НОЧНОЕ ДЕЖУРСТВО",
+    title: "Шорох на «Волне-7»",
+    paragraphs: [
+      "Радист с первого уровня просил записать, чтобы не забыл: на внешнем приёмнике снова пробивается слабая несущая, где-то в районе 104.2 МГц.",
+      "Просто так её не слышно — забивает фон. Сказал, что фильтр модуляции надо выкручивать высоко, выше восьмидесяти. Если будет время на смене, надо проверить на столе, вдруг кто-то из старых убежищ подаёт сигнал."
+    ],
+    stamp: "ЧАСТОТА: ~104.2 МГц // ФИЛЬТР >80"
+  },
+  {
+    id: "n4",
+    date: "11.11 // ЖИЛОЙ СЕКТОР",
+    title: "Разговоры в столовой",
+    paragraphs: [
+      "Молодёжь, что родилась уже под бетоном, вообще не понимает, зачем мы храним кипы бумаг о городах, которых, возможно, уже нет. Вчера в столовой снова спорили с архивистами.",
+      "Ребята из Лиги новой республики по-своему правы, но если сейчас сломать старые правила и устав — мы тут за месяц перегрызёмся. Три сотни человек в закрытой коробке не переживут революцию."
+    ],
+    stamp: "УЧЁТ НАСТРОЕНИЙ"
+  },
+  {
+    id: "n5",
+    date: "19.11 // ДОПУСК ОМЕГА",
+    title: "Памятка по старому терминалу",
+    paragraphs: [
+      "На ЛРВ-57 снова сбросили пароль сектора Омега. Системщики говорили, что старая прошивка оставляет в дампе памяти незакрытые служебные скобки — если ткнуть в парную скобку в той же строке, контроллер сам отсеивает лишний пароль или сбрасывает счётчик ошибок.",
+      "Главное не сжечь все четыре попытки наугад, а сверять совпадения букв по позициям."
+    ],
+    stamp: "ТЕХЗАМЕТКА ЛРВ-57"
+  }
+];
+
+const RADIO_SIGNALS = [
+  {
+    id: "sig1",
+    freq: 91.4,
+    mod: 34,
+    title: "МАЯК ПОСОЛЬСТВА В СЦИУЛЕ",
+    meta: "91.4 МГц • АВТОМАТИЧЕСКАЯ ПЕТЛЯ",
+    text: "«...внимание. Говорит дежурный узел посольства Ларвинии в Сциуле. Резервное питание на исходе. Дипломатический архив опечатан. Если кто-то принимает эту волну — выходите на резервный канал столицы... [повтор записи]»"
+  },
+  {
+    id: "sig2",
+    freq: 96.8,
+    mod: 68,
+    title: "МЕТЕОБУЙ СЕКТОРА «СЕВЕР»",
+    meta: "96.8 МГц • ТЕЛЕМЕТРИЯ",
+    text: "«Станция контроля 09-С. Ветер северо-западный, пылевая взвесь. Радиационный фон на открытой местности: повышенный, стабильный. Температура +11. Соединение с центральным узлом Ларвинии отсутствует.»"
+  },
+  {
+    id: "sig3",
+    freq: 101.6,
+    mod: 22,
+    title: "ОТКРЫТАЯ ВОЛНА КАРАВАНЩИКОВ",
+    meta: "101.6 МГц • ПЕРЕХВАТ ПУСТОШИ",
+    text: "«— ...нет, к руинам завода не суйтесь, там опять рейдеры и радскорпионы шастают. Лучше через старый хаб, за крышки и пару стимуляторов проведут. — Слыхал байку про закрытый бункер старых чиновников? — Брехня, сдохли все давно...»"
+  },
+  {
+    id: "sig4",
+    freq: 104.2,
+    mod: 86,
+    title: "АВАРИЙНЫЙ СИГНАЛ УБЕЖИЩА",
+    meta: "104.2 МГц • ШИФРОВОЙ МАЯК",
+    text: "«...передаём в слепом режиме. Убежище открыло шлюз несколько циклов назад. Фильтры выработаны. Если правительственный комплекс ГРК-01 ещё функционирует — подтвердите приём. Повторяю: требуется техническая помощь и чистые узлы...»"
+  }
+];
+
 const BUNKER_FLOORS = [
   {
     id: "L1",
@@ -89,7 +288,7 @@ const BUNKER_FLOORS = [
         staff: "Дежурная смена (4 чел.)",
         status: "НЕТ ОТВЕТА",
         desc: "Правительственные шифровальные стойки, резервные антенны и прослушивание эфира на довоенных частотах Ларвинии и посольств.",
-        log: "Дежурный радист: На частотах столицы тишина. В диапазоне пустоши периодически ловятся обрывки неидентифицированных передач, сигнал слабый."
+        log: "Дежурный радист: На частотах столицы тишина. В диапазоне пустоши периодически ловятся обрывки передач — проверять на посту «Волна-7»."
       }
     ],
     corridors: [
@@ -478,10 +677,11 @@ const CLASSIFIED_FILES = [
   }
 ];
 
-const HACK_WORDS = [
-  "БУНКЕР", "БАРЬЕР", "СЕКТОР", "КОНТУР",
-  "КОНВОЙ", "СОВЕТЫ", "СЕКРЕТ", "РЕЗЕРВ",
-  "РЕЖИМЫ", "ОТЧЕТЫ", "ЗАКОНЫ", "ЗАПАСЫ"
+const HACK_WORD_POOL = [
+  "РЕЗЕРВЫ", "РЕЕСТРЫ", "РЕАКТОР", "РАПОРТЫ",
+  "СЕКТОРЫ", "СИГНАЛЫ", "КОНТУРЫ", "КАРАУЛЫ",
+  "КАБИНЕТ", "КОМИТЕТ", "ПРИКАЗЫ", "ПРЕДЕЛЫ",
+  "ПРОЕКТЫ", "АППАРАТ"
 ];
 
 const THEMES = [
@@ -491,25 +691,39 @@ const THEMES = [
 ];
 
 const state = {
+  agentName: "",
+  activeView: null,
   activeTab: "lore",
   activeFaction: 0,
   activeFloorIndex: 0,
   activeRoomId: "council",
+  activeCharterIndex: 0,
+  activeNoteId: NOTEBOOK_ENTRIES[0].id,
   themeIndex: 0,
   soundEnabled: true,
   audioCtx: null,
   isStamped: false,
+  bootedOnce: false,
   classifiedUnlocked: sessionStorage.getItem("ful_classified_ok") === "1",
+  foundSignals: new Set(JSON.parse(sessionStorage.getItem("ful_signals") || "[]")),
+  radioFreq: 95.0,
+  radioMod: 50,
+  radioAnimId: null,
+  radioPhase: 0,
   hack: {
+    rows: [],
+    words: [],
     target: "",
     attempts: 4,
     locked: false,
-    usedTokens: new Set(),
+    usedWords: new Set(),
+    usedBrackets: new Set(),
     logs: []
   }
 };
 
 const gateScreen = document.getElementById("gate-screen");
+const deskScreen = document.getElementById("desk-screen");
 const paperSheet = document.getElementById("paper-sheet");
 const nameInput = document.getElementById("agent-name");
 const liveSignature = document.getElementById("live-signature");
@@ -519,14 +733,40 @@ const stampDock = document.getElementById("stamp-dock");
 const gateStatus = document.getElementById("gate-status");
 const bootOverlay = document.getElementById("boot-overlay");
 const bootLog = document.getElementById("boot-log");
-const terminalScreen = document.getElementById("terminal-screen");
+
+const terminalView = document.getElementById("terminal-view");
+const charterView = document.getElementById("charter-view");
+const notebookView = document.getElementById("notebook-view");
+const radioView = document.getElementById("radio-view");
+
+const deskUserName = document.getElementById("desk-user-name");
+const deskOmegaStatus = document.getElementById("desk-omega-status");
+const deskSignalsStatus = document.getElementById("desk-signals-status");
+const deskRadioCount = document.getElementById("desk-radio-count");
+const deskClock = document.getElementById("desk-clock");
+const deskSoundBtn = document.getElementById("desk-sound-btn");
+const deskExitBtn = document.getElementById("desk-exit-btn");
+
 const userBadge = document.getElementById("user-badge");
+const termClock = document.getElementById("term-clock");
 const themeToggle = document.getElementById("theme-toggle");
 const soundToggle = document.getElementById("sound-toggle");
-const resetGateBtn = document.getElementById("reset-gate");
 const factionNav = document.getElementById("faction-nav");
 const dossierContent = document.getElementById("dossier-content");
-const termClock = document.getElementById("term-clock");
+
+const freqSlider = document.getElementById("freq-slider");
+const modSlider = document.getElementById("mod-slider");
+const radioLockBtn = document.getElementById("radio-lock-btn");
+const radioCanvas = document.getElementById("radio-canvas");
+const radioFreqReadout = document.getElementById("radio-freq-readout");
+const radioModReadout = document.getElementById("radio-mod-readout");
+const radioStrengthReadout = document.getElementById("radio-strength-readout");
+const radioHint = document.getElementById("radio-hint");
+const radioFoundNum = document.getElementById("radio-found-num");
+const radioLogList = document.getElementById("radio-log-list");
+
+const nbUserNote = document.getElementById("nb-user-note");
+const nbSaveHint = document.getElementById("nb-save-hint");
 
 function getAudioContext() {
   if (!state.audioCtx) {
@@ -577,25 +817,32 @@ function playStampSound() {
   noise.start(now);
 }
 
-function playWoodReturnSound() {
+function playPaperSound() {
   if (!state.soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
+  const size = Math.floor(ctx.sampleRate * 0.07);
+  const buf = ctx.createBuffer(1, size, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < size; i++) {
+    d[i] = (Math.random() * 2 - 1) * (1 - i / size) * 0.5;
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 1400;
   const gain = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(210, now);
-  osc.frequency.exponentialRampToValueAtTime(92, now + 0.06);
-  gain.gain.setValueAtTime(0.15, now);
+  gain.gain.setValueAtTime(0.18, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-  osc.connect(gain);
+  src.connect(filter);
+  filter.connect(gain);
   gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.075);
+  src.start(now);
 }
 
-function playKeyBlip(freq = 720) {
+function playKeyBlip(freq = 720, dur = 0.028, vol = 0.036) {
   if (!state.soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -604,12 +851,19 @@ function playKeyBlip(freq = 720) {
   const gain = ctx.createGain();
   osc.type = "square";
   osc.frequency.setValueAtTime(freq, now);
-  gain.gain.setValueAtTime(0.036, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+  gain.gain.setValueAtTime(vol, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
-  osc.stop(now + 0.032);
+  osc.stop(now + dur + 0.005);
+}
+
+function syncSoundButtons() {
+  const txtShort = state.soundEnabled ? "ЗВУК: ВКЛ" : "ЗВУК: ВЫКЛ";
+  const txtTerm = state.soundEnabled ? "ДИНАМИК: ВКЛ" : "ДИНАМИК: ВЫКЛ";
+  deskSoundBtn.textContent = txtShort;
+  soundToggle.textContent = txtTerm;
 }
 
 function returnStampToDock() {
@@ -643,7 +897,7 @@ function executeStampSequence(agentName) {
     void paperSheet.offsetWidth;
     paperSheet.classList.add("sheet-shake");
 
-    gateStatus.textContent = "ПЕЧАТЬ ЗАСВИДЕТЕЛЬСТВОВАНА. ПОДКЛЮЧЕНИЕ К LARVINIA-OS...";
+    gateStatus.textContent = "ПЕЧАТЬ ПРИНЯТА. ПЕРЕХОД В КАБИНЕТ УЧЁТА...";
     gateStatus.className = "gate-status is-ok";
     sessionStorage.setItem("ful_agent_name", agentName);
   }, 85);
@@ -653,8 +907,8 @@ function executeStampSequence(agentName) {
   }, 440);
 
   setTimeout(() => {
-    runBootSequence(agentName);
-  }, 920);
+    enterDesk(agentName);
+  }, 880);
 }
 
 let dragState = null;
@@ -702,14 +956,14 @@ function finishDrag(event) {
   dragState = null;
 
   if (!droppedInside) {
-    playWoodReturnSound();
+    playKeyBlip(190, 0.05, 0.08);
     returnStampToDock();
     return;
   }
 
   const cleanName = nameInput.value.trim();
   if (!cleanName) {
-    playWoodReturnSound();
+    playKeyBlip(190, 0.05, 0.08);
     returnStampToDock();
     nameInput.classList.remove("input-error");
     void nameInput.offsetWidth;
@@ -755,34 +1009,356 @@ nameInput.addEventListener("input", () => {
   }
 });
 
-function runBootSequence(agentName) {
+function updateDeskStatus() {
+  deskUserName.textContent = state.agentName.toUpperCase();
+  deskOmegaStatus.textContent = state.classifiedUnlocked ? "ДОСТУП ОТКРЫТ" : "ЗАБЛОКИРОВАН";
+  const count = state.foundSignals.size;
+  deskSignalsStatus.textContent = `${count} ИЗ ${RADIO_SIGNALS.length}`;
+  deskRadioCount.textContent = `${count}/${RADIO_SIGNALS.length}`;
+}
+
+function enterDesk(agentName) {
+  state.agentName = agentName;
+  userBadge.textContent = `СЕССИЯ: ${agentName.toUpperCase()}`;
+  gateScreen.classList.add("hidden");
+  deskScreen.classList.remove("hidden");
+  updateDeskStatus();
+}
+
+function closeAllViews() {
+  if (state.radioAnimId) {
+    cancelAnimationFrame(state.radioAnimId);
+    state.radioAnimId = null;
+  }
+  terminalView.classList.add("hidden");
+  charterView.classList.add("hidden");
+  notebookView.classList.add("hidden");
+  radioView.classList.add("hidden");
+  state.activeView = null;
+  updateDeskStatus();
+}
+
+function openTerminalWithBoot() {
+  if (state.bootedOnce) {
+    openView("terminal");
+    return;
+  }
+  state.bootedOnce = true;
   bootOverlay.classList.remove("hidden");
   bootLog.textContent = "";
 
   const lines = [
-    "LARVINIA-OS v4.2 // ЗАПУСК ТЕРМИНАЛА ГРК-01",
+    "LARVINIA-OS v4.2 // ЗАПУСК ТЕРМИНАЛА ЛРВ-57",
     "ПРОВЕРКА ДОПУСКА КАТЕГОРИИ «А» ................ [OK]",
-    `ПОЛЬЗОВАТЕЛЬ: ${agentName.toUpperCase()}`,
-    "МОНТИРОВАНИЕ КАТАЛОГА НАЦИОНАЛЬНОГО АРХИВА .... [OK]",
-    "СИГНАЛ ВНЕШНИХ РЕТРАНСЛЯТОРОВ ................. [НЕТ]",
+    `ПОЛЬЗОВАТЕЛЬ: ${state.agentName.toUpperCase()}`,
+    "МОНТИРОВАНИЕ РЕЕСТРОВ НАЦИОНАЛЬНОГО АРХИВА .... [OK]",
     "ПЕРЕХОД В РАБОЧИЙ РЕЖИМ..."
   ];
 
   let idx = 0;
   const timer = setInterval(() => {
     bootLog.textContent += (idx > 0 ? "\n" : "") + lines[idx];
-    playKeyBlip(500 + idx * 42);
+    playKeyBlip(520 + idx * 44);
     idx += 1;
-
     if (idx >= lines.length) {
       clearInterval(timer);
       setTimeout(() => {
         bootOverlay.classList.add("hidden");
-        openTerminal(agentName);
-      }, 340);
+        openView("terminal");
+      }, 280);
     }
-  }, 180);
+  }, 150);
 }
+
+function openView(name) {
+  closeAllViews();
+  state.activeView = name;
+
+  if (name === "terminal") {
+    playKeyBlip(680);
+    renderLoreTab();
+    renderFactionNav();
+    renderFactionDossier(state.activeFaction);
+    renderMapTab();
+    renderPopulationTab();
+    renderMinistriesTab();
+    renderClassifiedTab();
+    terminalView.classList.remove("hidden");
+  } else if (name === "charter") {
+    playPaperSound();
+    renderCharter();
+    charterView.classList.remove("hidden");
+  } else if (name === "notebook") {
+    playPaperSound();
+    renderNotebook();
+    notebookView.classList.remove("hidden");
+  } else if (name === "radio") {
+    playKeyBlip(540);
+    renderRadioLog();
+    updateRadioReadout();
+    radioView.classList.remove("hidden");
+    startRadioScope();
+  }
+}
+
+document.querySelectorAll("[data-open]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.open;
+    if (target === "terminal") {
+      openTerminalWithBoot();
+    } else {
+      openView(target);
+    }
+  });
+});
+
+document.querySelectorAll("[data-close-view]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    playKeyBlip(460);
+    closeAllViews();
+  });
+});
+
+function renderCharter() {
+  const nav = document.getElementById("charter-nav");
+  const page = document.getElementById("charter-page");
+
+  nav.innerHTML = CHARTER_CHAPTERS.map(
+    (ch, idx) => `
+      <button type="button" class="charter-chap-btn ${idx === state.activeCharterIndex ? "active" : ""}" data-chap="${idx}">
+        ${ch.num}. ${ch.title}
+      </button>
+    `
+  ).join("");
+
+  nav.querySelectorAll("[data-chap]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playPaperSound();
+      state.activeCharterIndex = Number(btn.dataset.chap);
+      renderCharter();
+    });
+  });
+
+  const current = CHARTER_CHAPTERS[state.activeCharterIndex];
+  const artsHtml = current.articles
+    .map(
+      (a) => `
+      <section class="charter-article">
+        <h3>${a.head}</h3>
+        <p>${a.text}</p>
+      </section>
+    `
+    )
+    .join("");
+
+  page.innerHTML = `
+    <div class="charter-page-head">
+      <div class="charter-page-num">${current.num} ИЗ VI // ВРЕМЕННЫЙ УСТАВ ФУЛ</div>
+      <h2>${current.title}</h2>
+    </div>
+    ${artsHtml}
+    <div class="charter-seal-foot">
+      <span>УТВЕРЖДЕНО ГОСУДАРСТВЕННЫМ СОВЕТОМ ГРК-01</span>
+      <span>СТР. ${state.activeCharterIndex + 1} / ${CHARTER_CHAPTERS.length}</span>
+    </div>
+  `;
+}
+
+function renderNotebook() {
+  const listEl = document.getElementById("nb-entries-list");
+  const rightEl = document.getElementById("nb-page-right");
+
+  listEl.innerHTML = NOTEBOOK_ENTRIES.map(
+    (entry) => `
+      <button type="button" class="nb-entry-btn ${entry.id === state.activeNoteId ? "active" : ""}" data-note="${entry.id}">
+        <small>${entry.date}</small>
+        <strong>${entry.title}</strong>
+      </button>
+    `
+  ).join("");
+
+  listEl.querySelectorAll("[data-note]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playPaperSound();
+      state.activeNoteId = btn.dataset.note;
+      renderNotebook();
+    });
+  });
+
+  const active = NOTEBOOK_ENTRIES.find((n) => n.id === state.activeNoteId) || NOTEBOOK_ENTRIES[0];
+  rightEl.innerHTML = `
+    <div class="nb-note-date">${active.date}</div>
+    <h3 class="nb-note-title">${active.title}</h3>
+    <div class="nb-handwriting">
+      ${active.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+    </div>
+    <div class="nb-margin-stamp">${active.stamp}</div>
+  `;
+
+  nbUserNote.value = localStorage.getItem("ful_user_note") || "";
+}
+
+nbUserNote.addEventListener("input", () => {
+  localStorage.setItem("ful_user_note", nbUserNote.value);
+  nbSaveHint.textContent = "Заметка сохранена.";
+});
+
+function getClosestSignal(freq, mod) {
+  let bestSignal = null;
+  let bestStrength = 0;
+
+  RADIO_SIGNALS.forEach((sig) => {
+    const df = Math.abs(freq - sig.freq);
+    const dm = Math.abs(mod - sig.mod);
+    const cf = Math.max(0, 1 - df / 1.7);
+    const cm = Math.max(0, 1 - dm / 28);
+    const strength = Math.round(cf * (0.34 + 0.66 * cm) * 100);
+    if (strength > bestStrength) {
+      bestStrength = strength;
+      bestSignal = sig;
+    }
+  });
+
+  return { signal: bestSignal, strength: bestStrength };
+}
+
+function updateRadioReadout() {
+  const { signal, strength } = getClosestSignal(state.radioFreq, state.radioMod);
+  radioFreqReadout.textContent = `${state.radioFreq.toFixed(1)} МГц`;
+  radioModReadout.textContent = `ФИЛЬТР: ${state.radioMod}`;
+  radioStrengthReadout.textContent = `СИГНАЛ: ${strength}%`;
+
+  const canLock = Boolean(signal && strength >= 85);
+  radioLockBtn.disabled = !canLock;
+
+  if (canLock) {
+    if (state.foundSignals.has(signal.id)) {
+      radioHint.textContent = `Несущая ${signal.freq.toFixed(1)} МГц уже записана в журнал. Ищите другие частоты.`;
+    } else {
+      radioHint.textContent = "Чёткий приём! Нажмите «ЗАФИКСИРОВАТЬ СИГНАЛ» для расшифровки.";
+    }
+  } else if (strength >= 28) {
+    radioHint.textContent = "Обнаружена слабая несущая. Точно подведите частоту и фильтр модуляции.";
+  } else {
+    radioHint.textContent = "В эфире белый шум. Медленно ведите ползунок частоты (88.0 — 108.0 МГц).";
+  }
+}
+
+function renderRadioLog() {
+  radioFoundNum.textContent = String(state.foundSignals.size);
+  radioLogList.innerHTML = RADIO_SIGNALS.map((sig, idx) => {
+    const found = state.foundSignals.has(sig.id);
+    if (!found) {
+      return `
+        <div class="radio-card is-locked">
+          <div class="radio-card-head">КАНАЛ #0${idx + 1} // НЕ ПЕРЕХВАЧЕН</div>
+          <div>Частота не определена. Требуется поиск в диапазоне 88.0–108.0 МГц.</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="radio-card">
+        <div class="radio-card-head">${sig.title}</div>
+        <div style="font-size:10.5px; opacity:0.78; margin-bottom:5px;">${sig.meta}</div>
+        <div>${sig.text}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function startRadioScope() {
+  if (state.radioAnimId) cancelAnimationFrame(state.radioAnimId);
+  const ctx = radioCanvas.getContext("2d");
+
+  function draw() {
+    const w = radioCanvas.width;
+    const h = radioCanvas.height;
+    const { strength } = getClosestSignal(state.radioFreq, state.radioMod);
+    const clarity = strength / 100;
+
+    ctx.fillStyle = "#060e07";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(61, 255, 114, 0.14)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 35) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#3dff72";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const mid = h / 2;
+    const noiseAmp = (1 - clarity) * 44 + 3;
+    const waveAmp = 10 + clarity * 46;
+
+    for (let x = 0; x <= w; x += 4) {
+      const wave =
+        Math.sin(x * 0.045 + state.radioPhase) * waveAmp +
+        Math.sin(x * 0.11 - state.radioPhase * 1.4) * (waveAmp * 0.25);
+      const jitter = (Math.random() * 2 - 1) * noiseAmp;
+      const y = mid + wave + jitter;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    state.radioPhase += 0.12 + clarity * 0.08;
+    state.radioAnimId = requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+freqSlider.addEventListener("input", () => {
+  state.radioFreq = Number(freqSlider.value);
+  updateRadioReadout();
+});
+
+modSlider.addEventListener("input", () => {
+  state.radioMod = Number(modSlider.value);
+  updateRadioReadout();
+});
+
+document.querySelectorAll("[data-step-freq]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    playKeyBlip(620, 0.02, 0.025);
+    const next = Math.min(108, Math.max(88, Number((state.radioFreq + Number(btn.dataset.stepFreq)).toFixed(1))));
+    state.radioFreq = next;
+    freqSlider.value = String(next);
+    updateRadioReadout();
+  });
+});
+
+document.querySelectorAll("[data-step-mod]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    playKeyBlip(620, 0.02, 0.025);
+    const next = Math.min(100, Math.max(0, state.radioMod + Number(btn.dataset.stepMod)));
+    state.radioMod = next;
+    modSlider.value = String(next);
+    updateRadioReadout();
+  });
+});
+
+radioLockBtn.addEventListener("click", () => {
+  const { signal, strength } = getClosestSignal(state.radioFreq, state.radioMod);
+  if (!signal || strength < 85) return;
+  playKeyBlip(960, 0.07, 0.05);
+  state.foundSignals.add(signal.id);
+  sessionStorage.setItem("ful_signals", JSON.stringify(Array.from(state.foundSignals)));
+  renderRadioLog();
+  updateRadioReadout();
+  updateDeskStatus();
+});
 
 function renderLoreTab() {
   const el = document.getElementById("tab-lore");
@@ -1099,24 +1675,109 @@ function renderMinistriesTab() {
   `;
 }
 
-function initHackGame() {
-  state.hack.target = HACK_WORDS[Math.floor(Math.random() * HACK_WORDS.length)];
-  state.hack.attempts = 4;
-  state.hack.locked = false;
-  state.hack.usedTokens = new Set();
-  state.hack.logs = [
-    "> ДОСТУП К СЕКТОРУ «ОМЕГА» ОГРАНИЧЕН.",
-    "> ВЫБЕРИТЕ ВЕРНЫЙ ПАРОЛЬ (6 БУКВ).",
-    "> ПАРНЫЕ СКОБКИ УБИРАЮТ ЛОЖНЫЕ СЛОВА ИЛИ ВОЗВРАЩАЮТ ПОПЫТКИ."
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function randomNoise(len) {
+  const chars = "!@#$%^&*_+-=;:'\",./?|\\";
+  let out = "";
+  for (let i = 0; i < len; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function initRobcoHack() {
+  const chosenWords = shuffleArray(HACK_WORD_POOL).slice(0, 10);
+  const target = chosenWords[Math.floor(Math.random() * chosenWords.length)];
+  const totalLines = 28;
+  const lineWidth = 12;
+  const lineIndices = shuffleArray(Array.from({ length: totalLines }, (_, i) => i));
+  const wordLines = new Map();
+  chosenWords.forEach((word, idx) => {
+    wordLines.set(lineIndices[idx], word);
+  });
+
+  const bracketPairs = [
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"],
+    ["<", ">"]
   ];
+  const bracketLines = new Map();
+  for (let i = 10; i < 16; i++) {
+    const pair = bracketPairs[i % bracketPairs.length];
+    const innerLen = 1 + Math.floor(Math.random() * 3);
+    bracketLines.set(lineIndices[i], {
+      id: `br-${i}`,
+      text: pair[0] + randomNoise(innerLen) + pair[1]
+    });
+  }
+
+  const baseAddr = 0xf840;
+  const rows = [];
+
+  for (let i = 0; i < totalLines; i++) {
+    const addr = "0x" + (baseAddr + i * 12).toString(16).toUpperCase();
+    const tokens = [];
+
+    if (wordLines.has(i)) {
+      const w = wordLines.get(i);
+      const offset = Math.floor(Math.random() * (lineWidth - w.length + 1));
+      if (offset > 0) tokens.push({ type: "noise", text: randomNoise(offset) });
+      tokens.push({ type: "word", text: w, id: w });
+      const rest = lineWidth - offset - w.length;
+      if (rest > 0) tokens.push({ type: "noise", text: randomNoise(rest) });
+    } else if (bracketLines.has(i)) {
+      const br = bracketLines.get(i);
+      const offset = Math.floor(Math.random() * (lineWidth - br.text.length + 1));
+      if (offset > 0) tokens.push({ type: "noise", text: randomNoise(offset) });
+      tokens.push({ type: "bracket", text: br.text, id: br.id });
+      const rest = lineWidth - offset - br.text.length;
+      if (rest > 0) tokens.push({ type: "noise", text: randomNoise(rest) });
+    } else {
+      tokens.push({ type: "noise", text: randomNoise(lineWidth) });
+    }
+
+    rows.push({ addr, tokens });
+  }
+
+  state.hack = {
+    rows,
+    words: chosenWords,
+    target,
+    attempts: 4,
+    locked: false,
+    usedWords: new Set(),
+    usedBrackets: new Set(),
+    logs: [
+      "> ТРЕБУЕТСЯ ПАРОЛЬ СЕКТОРА ОМЕГА.",
+      "> ДЛИНА КЛЮЧА: 7 СИМВОЛОВ.",
+      "> ИЩИТЕ ПАРНЫЕ СКОБКИ В ДАМПЕ."
+    ]
+  };
 }
 
 function countLikeness(a, b) {
-  let matches = 0;
+  let n = 0;
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
-    if (a[i] === b[i]) matches += 1;
+    if (a[i] === b[i]) n += 1;
   }
-  return matches;
+  return n;
 }
 
 function renderClassifiedTab() {
@@ -1143,116 +1804,147 @@ function renderClassifiedTab() {
     return;
   }
 
-  if (!state.hack.target) initHackGame();
+  if (!state.hack.rows.length) initRobcoHack();
 
-  const brackets = ["[..]", "<#>", "{==}", "(::)", "[::]", "<-->"];
-  const buildColumn = (startIdx) => {
-    let html = "";
-    for (let i = startIdx; i < startIdx + 6; i++) {
-      const addr = "0xF" + (400 + i * 12).toString(16).toUpperCase();
-      const word = HACK_WORDS[i];
-      const br = brackets[i % brackets.length];
-      const wDis = state.hack.usedTokens.has(word) || state.hack.locked ? "disabled" : "";
-      const bDis = state.hack.usedTokens.has(br + i) || state.hack.locked ? "disabled" : "";
-      html += `
-        <div class="hack-row">
-          <span class="hack-addr">${addr}</span>
-          <span>$%</span>
-          <button type="button" class="hack-token" data-word="${word}" ${wDis}>${word}</button>
-          <span>#</span>
-          ${i % 2 === 0 ? `<button type="button" class="hack-token" data-trick="${br + i}" data-label="${br}" ${bDis}>${br}</button>` : "<span>..::</span>"}
-        </div>
-      `;
-    }
-    return html;
-  };
+  const renderCol = (slice) =>
+    slice
+      .map((row) => {
+        const inner = row.tokens
+          .map((tok) => {
+            if (tok.type === "noise") {
+              return `<span>${escapeHtml(tok.text)}</span>`;
+            }
+            if (tok.type === "word") {
+              const used = state.hack.usedWords.has(tok.id);
+              const display = used ? "......." : tok.text;
+              const cls = used ? "mem-tok is-used" : "mem-tok";
+              return `<span class="${cls}" data-word="${tok.id}">${escapeHtml(display)}</span>`;
+            }
+            const used = state.hack.usedBrackets.has(tok.id);
+            const cls = used ? "mem-tok is-used" : "mem-tok";
+            return `<span class="${cls}" data-bracket="${tok.id}" data-btext="${escapeHtml(tok.text)}">${escapeHtml(tok.text)}</span>`;
+          })
+          .join("");
+        return `<div class="mem-line"><span class="mem-addr">${row.addr}</span>${inner}</div>`;
+      })
+      .join("");
 
-  const blocks = "■ ".repeat(state.hack.attempts).trim() || "0";
-  const logsHtml = state.hack.logs.map((line) => `<div>${line}</div>`).join("");
+  const blocks = "■ ".repeat(state.hack.attempts).trim() || "ЗАБЛОКИРОВАНО";
+  const logsHtml = state.hack.logs.map((l) => `<div>${escapeHtml(l)}</div>`).join("");
 
   el.innerHTML = `
     <div class="sec-bar">
       <h2>Терминал спецдоступа «Омега»</h2>
-      <span class="sec-code">ТРЕБУЕТСЯ АВТОРИЗАЦИЯ ПАРОЛЕМ</span>
+      <span class="sec-code">ПРОТОКОЛ ЗАЩИТЫ LARVINIA-OS</span>
     </div>
 
-    <div class="hack-layout">
-      <div class="hack-columns">
-        <div>${buildColumn(0)}</div>
-        <div>${buildColumn(6)}</div>
+    <div class="robco-header">
+      <span>ВВЕДИТЕ ПАРОЛЬ:</span>
+      <strong>ПОПЫТОК ОСТАЛОСЬ (${state.hack.attempts}): ${blocks}</strong>
+    </div>
+
+    <div class="robco-layout">
+      <div class="mem-dump-wrap">
+        <div>${renderCol(state.hack.rows.slice(0, 14))}</div>
+        <div>${renderCol(state.hack.rows.slice(14, 28))}</div>
       </div>
 
-      <div class="hack-console">
-        <div><strong>ПОПЫТОК ОСТАЛОСЬ (${state.hack.attempts}): ${blocks}</strong></div>
-        <div class="hack-log">${logsHtml}</div>
+      <div class="robco-side">
+        <div class="robco-log">${logsHtml}</div>
         ${
           state.hack.locked
-            ? `<button id="hack-reset-btn" type="button" class="floor-btn">[СБРОСИТЬ БЛОКИРОВКУ]</button>`
+            ? `<button id="hack-reset-btn" type="button" class="floor-btn">[ПЕРЕЗАГРУЗИТЬ ЗАЩИТУ]</button>`
             : ""
         }
+        <div id="robco-prompt" class="robco-prompt">&gt; _</div>
       </div>
     </div>
   `;
 
-  el.querySelectorAll("[data-word]").forEach((btn) => {
-    btn.addEventListener("click", () => handleWordAttempt(btn.dataset.word));
+  const promptEl = document.getElementById("robco-prompt");
+
+  el.querySelectorAll("[data-word]").forEach((node) => {
+    const word = node.dataset.word;
+    if (state.hack.usedWords.has(word) || state.hack.locked) return;
+
+    node.addEventListener("mouseenter", () => {
+      playKeyBlip(920, 0.014, 0.015);
+      promptEl.textContent = `> ${word}`;
+    });
+    node.addEventListener("mouseleave", () => {
+      promptEl.textContent = "> _";
+    });
+    node.addEventListener("click", () => handleWordAttempt(word));
   });
 
-  el.querySelectorAll("[data-trick]").forEach((btn) => {
-    btn.addEventListener("click", () => handleTrickClick(btn.dataset.trick, btn.dataset.label));
+  el.querySelectorAll("[data-bracket]").forEach((node) => {
+    const id = node.dataset.bracket;
+    const text = node.dataset.btext;
+    if (state.hack.usedBrackets.has(id) || state.hack.locked) return;
+
+    node.addEventListener("mouseenter", () => {
+      playKeyBlip(1050, 0.014, 0.015);
+      promptEl.textContent = `> ${text}`;
+    });
+    node.addEventListener("mouseleave", () => {
+      promptEl.textContent = "> _";
+    });
+    node.addEventListener("click", () => handleBracketBonus(id, text));
   });
 
   const resetBtn = document.getElementById("hack-reset-btn");
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       playKeyBlip(500);
-      initHackGame();
+      initRobcoHack();
       renderClassifiedTab();
     });
   }
 }
 
 function handleWordAttempt(word) {
-  if (state.hack.locked) return;
-  state.hack.usedTokens.add(word);
+  if (state.hack.locked || state.hack.usedWords.has(word)) return;
+  state.hack.usedWords.add(word);
 
   if (word === state.hack.target) {
-    playKeyBlip(980);
+    playKeyBlip(980, 0.09, 0.06);
     state.classifiedUnlocked = true;
     sessionStorage.setItem("ful_classified_ok", "1");
+    updateDeskStatus();
     renderClassifiedTab();
     return;
   }
 
-  playKeyBlip(300);
+  playKeyBlip(240, 0.08, 0.05);
   state.hack.attempts -= 1;
-  const likeness = countLikeness(word, state.hack.target);
-  state.hack.logs.unshift(`> ${word} — ОТКАЗ. СОВПАДЕНИЙ: ${likeness}/6`);
+  const like = countLikeness(word, state.hack.target);
+  state.hack.logs.unshift(`> СОВПАДЕНИЙ: ${like}/7`);
+  state.hack.logs.unshift(`> ${word} — ОТКАЗ.`);
 
   if (state.hack.attempts <= 0) {
     state.hack.locked = true;
-    state.hack.logs.unshift("> ТЕРМИНАЛ ЗАБЛОКИРОВАН. ВЫПОЛНИТЕ СБРОС.");
+    state.hack.logs.unshift("> ДОСТУП ЗАБЛОКИРОВАН.");
   }
 
   renderClassifiedTab();
 }
 
-function handleTrickClick(trickId, label) {
-  if (state.hack.locked) return;
-  state.hack.usedTokens.add(trickId);
-  playKeyBlip(860);
+function handleBracketBonus(id, label) {
+  if (state.hack.locked || state.hack.usedBrackets.has(id)) return;
+  state.hack.usedBrackets.add(id);
+  playKeyBlip(860, 0.05, 0.045);
 
   if (state.hack.attempts < 4 && Math.random() < 0.35) {
     state.hack.attempts = 4;
-    state.hack.logs.unshift(`> ${label} — ПОПЫТКИ ВОССТАНОВЛЕНЫ.`);
+    state.hack.logs.unshift(`> ${label} ПОПЫТКИ ВОССТАНОВЛЕНЫ.`);
   } else {
-    const duds = HACK_WORDS.filter((w) => w !== state.hack.target && !state.hack.usedTokens.has(w));
+    const duds = state.hack.words.filter((w) => w !== state.hack.target && !state.hack.usedWords.has(w));
     if (duds.length > 0) {
       const removed = duds[Math.floor(Math.random() * duds.length)];
-      state.hack.usedTokens.add(removed);
-      state.hack.logs.unshift(`> ${label} — СНЯТ ЛОЖНЫЙ ПАРОЛЬ [${removed}].`);
+      state.hack.usedWords.add(removed);
+      state.hack.logs.unshift(`> ${label} ЛОЖНЫЙ ПАРОЛЬ УДАЛЁН.`);
     } else {
-      state.hack.logs.unshift(`> ${label} — ПУСТО.`);
+      state.hack.logs.unshift(`> ${label} БЕЗ ЭФФЕКТА.`);
     }
   }
 
@@ -1262,27 +1954,12 @@ function handleTrickClick(trickId, label) {
 function switchTab(tabId) {
   state.activeTab = tabId;
   playKeyBlip();
-
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabId);
   });
-
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === `tab-${tabId}`);
   });
-}
-
-function openTerminal(agentName) {
-  userBadge.textContent = `СЕССИЯ: ${agentName.toUpperCase()}`;
-  gateScreen.classList.add("hidden");
-  terminalScreen.classList.remove("hidden");
-  renderLoreTab();
-  renderFactionNav();
-  renderFactionDossier(state.activeFaction);
-  renderMapTab();
-  renderPopulationTab();
-  renderMinistriesTab();
-  renderClassifiedTab();
 }
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -1301,17 +1978,21 @@ themeToggle.addEventListener("click", () => {
   themeToggle.textContent = current.label;
 });
 
-soundToggle.addEventListener("click", () => {
+function toggleSound() {
   state.soundEnabled = !state.soundEnabled;
-  soundToggle.textContent = state.soundEnabled ? "ДИНАМИК: ВКЛ" : "ДИНАМИК: ВЫКЛ";
+  syncSoundButtons();
   if (state.soundEnabled) playKeyBlip();
-});
+}
 
-resetGateBtn.addEventListener("click", () => {
-  playKeyBlip();
+soundToggle.addEventListener("click", toggleSound);
+deskSoundBtn.addEventListener("click", toggleSound);
+
+deskExitBtn.addEventListener("click", () => {
+  playKeyBlip(420);
+  closeAllViews();
   sessionStorage.removeItem("ful_agent_name");
   state.isStamped = false;
-  terminalScreen.classList.add("hidden");
+  deskScreen.classList.add("hidden");
   gateScreen.classList.remove("hidden");
   nameInput.disabled = false;
   nameInput.value = "";
@@ -1324,23 +2005,33 @@ resetGateBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (terminalScreen.classList.contains("hidden") || state.activeTab !== "factions") return;
-  if (event.key === "ArrowDown") {
-    event.preventDefault();
-    selectFaction((state.activeFaction + 1) % FACTIONS.length);
-  } else if (event.key === "ArrowUp") {
-    event.preventDefault();
-    selectFaction((state.activeFaction - 1 + FACTIONS.length) % FACTIONS.length);
+  if (event.key === "Escape" && state.activeView) {
+    playKeyBlip(460);
+    closeAllViews();
+    return;
+  }
+
+  if (state.activeView === "terminal" && state.activeTab === "factions") {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      selectFaction((state.activeFaction + 1) % FACTIONS.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      selectFaction((state.activeFaction - 1 + FACTIONS.length) % FACTIONS.length);
+    }
   }
 });
 
-function updateClock() {
-  termClock.textContent = new Date().toTimeString().slice(0, 8);
+function updateClocks() {
+  const nowStr = new Date().toTimeString().slice(0, 8);
+  deskClock.textContent = nowStr;
+  termClock.textContent = nowStr;
 }
-updateClock();
-setInterval(updateClock, 1000);
+updateClocks();
+setInterval(updateClocks, 1000);
+syncSoundButtons();
 
 const savedName = sessionStorage.getItem("ful_agent_name");
 if (savedName) {
-  openTerminal(savedName);
+  enterDesk(savedName);
 }
