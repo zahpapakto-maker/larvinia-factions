@@ -3,83 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Федеральное Управление Ларвинии — Архив</title>
+  <title>Федеральное Управление Ларвинии — Терминал ГРК-01</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <section id="gate-screen" class="gate-screen">
-    <div id="paper-sheet" class="paper-sheet">
-      <div class="paper-top-meta">
-        <span>ФОРМА № 44-Б // ДСП</span>
-        <span>ЭКЗ. ЕДИНСТВЕННЫЙ</span>
-      </div>
+    <div class="gate-backdrop" aria-hidden="true"></div>
 
-      <header class="paper-header">
-        <div class="paper-emblem-line">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ ЛАРВИНИИ</div>
-        <h1>РАСПОРЯЖЕНИЕ О ДОПУСКЕ К АРХИВУ</h1>
-        <p class="paper-subtitle">Национальный архив • Сектор политического учёта Государственного совета</p>
-      </header>
-
-      <div class="paper-body">
-        <p>Настоящим удостоверяется, что нижеподписавшееся лицо ознакомлено с режимом секретности правительственного комплекса и запрашивает доступ к закрытому реестру внутренних политических объединений Федерального Управления Ларвинии.</p>
-        <p>Передача сведений лицам, не состоящим в аппарате Управления, карается по нормам чрезвычайного протокола.</p>
-      </div>
-
-      <div class="paper-fields">
-        <label class="field-row" for="agent-name">
-          <span class="field-label">ФИО / Должность:</span>
-          <input id="agent-name" type="text" maxlength="36" autocomplete="off" placeholder="Впишите имя...">
-        </label>
-
-        <div class="field-static">
-          <span>Протокол:</span>
-          <strong>ГРК-01 / ПРЕЕМСТВЕННОСТЬ</strong>
-        </div>
-        <div class="field-static">
-          <span>Уровень допуска:</span>
-          <strong>КАТЕГОРИЯ «А»</strong>
-        </div>
-      </div>
-
-      <div class="paper-footer">
-        <div class="sign-col">
-          <div id="live-signature" class="live-signature">—</div>
-          <div class="sign-caption">Личная запись заявителя</div>
+    <div class="desk-stage">
+      <div id="paper-sheet" class="paper-sheet">
+        <div class="paper-top-meta">
+          <span>ФОРМА № 44-Б // ДСП</span>
+          <span>ГРК-01 • ЭКЗ. 01</span>
         </div>
 
-        <button id="stamp-trigger" type="button" class="stamp-zone" aria-label="Поставить печать">
-          <span class="stamp-placeholder">М.П.<br>ХЛОПНУТЬ<br>ПЕЧАТЬЮ</span>
-          <div id="stamp-visual" class="stamp-visual" aria-hidden="true">
-            <svg viewBox="0 0 180 180" width="152" height="152">
-              <defs>
-                <path id="topArc" d="M 28,90 A 62,62 0 1,1 152,90" />
-                <path id="bottomArc" d="M 152,90 A 62,62 0 1,1 28,90" />
-              </defs>
-              <circle cx="90" cy="90" r="82" fill="none" stroke="currentColor" stroke-width="4.5" stroke-dasharray="180 2 90 1" />
-              <circle cx="90" cy="90" r="74" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="90" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="2" />
-              <text fill="currentColor" font-size="11.5" font-weight="700" letter-spacing="1.8">
-                <textPath href="#topArc" startOffset="50%" text-anchor="middle">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ</textPath>
-              </text>
-              <text fill="currentColor" font-size="11.5" font-weight="700" letter-spacing="2.2">
-                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">• ЛАРВИНИЯ •</textPath>
-              </text>
-              <text x="90" y="84" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" letter-spacing="1">ДОПУСК</text>
-              <text x="90" y="102" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" letter-spacing="1">ОДОБРЕН</text>
-            </svg>
+        <header class="paper-header">
+          <img
+            src="assets/emblem.png"
+            alt="Герб Ларвинии"
+            class="paper-emblem-img"
+            onerror="this.style.display='none'"
+          >
+          <div class="paper-emblem-line">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ ЛАРВИНИИ</div>
+          <h1>ДОПУСК К ГОСУДАРСТВЕННОМУ АРХИВУ</h1>
+          <p class="paper-subtitle">Канцелярия Государственного совета • Национальный архив</p>
+        </header>
+
+        <div class="paper-body">
+          <p>Настоящим подтверждается право доступа к закрытым материалам правительственного комплекса, включая сведения о составе аппарата, ведомственной структуре и внутренних политических течениях.</p>
+          <p>Разглашение сведений за пределами периметра карается по нормам чрезвычайного протокола преемственности.</p>
+        </div>
+
+        <div class="paper-fields">
+          <label class="field-row" for="agent-name">
+            <span class="field-label">ФИО / Должность:</span>
+            <input id="agent-name" type="text" maxlength="36" autocomplete="off" placeholder="Впишите имя...">
+          </label>
+          <div class="field-static">
+            <span>Председатель Госсовета:</span>
+            <strong>А. ВАЛЕНТАЙН (И.О. ПРЕЗИДЕНТА)</strong>
           </div>
-        </button>
+          <div class="field-static">
+            <span>Протокол доступа:</span>
+            <strong>КАТЕГОРИЯ «А» / ПРЕЕМСТВЕННОСТЬ</strong>
+          </div>
+        </div>
+
+        <div class="paper-footer">
+          <div class="sign-col">
+            <div id="live-signature" class="live-signature">—</div>
+            <div class="sign-caption">Личная роспись сотрудника</div>
+          </div>
+
+          <div id="stamp-dropzone" class="stamp-dropzone">
+            <span class="dropzone-hint">М.П.<br>ПЕРЕТАЩИТЕ<br>ПЕЧАТЬ СЮДА</span>
+            <div id="stamp-imprint" class="stamp-imprint" aria-hidden="true">
+              <svg viewBox="0 0 180 180" width="150" height="150">
+                <defs>
+                  <path id="topArc" d="M 26,90 A 64,64 0 1,1 154,90" />
+                  <path id="bottomArc" d="M 154,90 A 64,64 0 1,1 26,90" />
+                </defs>
+                <circle cx="90" cy="90" r="82" fill="none" stroke="currentColor" stroke-width="4.5" stroke-dasharray="165 2 95 2" />
+                <circle cx="90" cy="90" r="74" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="90" cy="90" r="45" fill="none" stroke="currentColor" stroke-width="2" />
+                <text fill="currentColor" font-size="11" font-weight="700" letter-spacing="1.6">
+                  <textPath href="#topArc" startOffset="50%" text-anchor="middle">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ</textPath>
+                </text>
+                <text fill="currentColor" font-size="11.5" font-weight="700" letter-spacing="2.4">
+                  <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">• ЛАРВИНИЯ •</textPath>
+                </text>
+                <text x="90" y="84" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" letter-spacing="1">ДОПУСК</text>
+                <text x="90" y="102" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700" letter-spacing="1">ОДОБРЕН</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="gate-status" class="gate-status">1. Впишите имя в бланк. 2. Перетащите печать со стола на поле «М.П.».</div>
       </div>
 
-      <div id="gate-status" class="gate-status">Впишите имя и нажмите на поле печати для заверения документа.</div>
+      <aside class="desk-tools">
+        <div class="tool-label">ШТЕМПЕЛЬНЫЙ НАБОР ФУЛ</div>
+
+        <div class="ink-pad" aria-hidden="true">
+          <div class="ink-pad-rim">
+            <div class="ink-pad-felt"></div>
+          </div>
+          <span>ШТЕМПЕЛЬНАЯ ПОДУШКА</span>
+        </div>
+
+        <div id="stamp-dock" class="stamp-dock">
+          <div id="draggable-stamp" class="physical-stamp" role="button" tabindex="0" aria-label="Перетащите печать на документ">
+            <div class="stamp-handle-top"></div>
+            <div class="stamp-handle-neck"></div>
+            <div class="stamp-brass-ring"></div>
+            <div class="stamp-base">
+              <span>ГРК-01</span>
+            </div>
+          </div>
+          <div class="dock-caption">Зажмите и перетащите на «М.П.»</div>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <div id="crt-flash" class="crt-flash" aria-hidden="true"></div>
+  <div id="boot-overlay" class="boot-overlay hidden" aria-hidden="true">
+    <div id="boot-log" class="boot-log"></div>
+  </div>
 
   <div id="terminal-screen" class="terminal-screen hidden">
     <div class="crt-shell">
@@ -87,10 +121,19 @@
       <div class="crt-vignette" aria-hidden="true"></div>
 
       <header class="term-header">
-        <div class="term-brand">
-          <div class="term-os">LARVINIA-OS v4.2 // НАЦИОНАЛЬНЫЙ АРХИВ ФУЛ</div>
-          <div class="term-sub">РЕЕСТР ВНУТРЕННИХ ФРАКЦИЙ ФЕДЕРАЛЬНОГО УПРАВЛЕНИЯ ЛАРВИНИИ</div>
+        <div class="term-brand-wrap">
+          <img
+            src="assets/emblem.png"
+            alt="Герб ФУЛ"
+            class="term-emblem-img"
+            onerror="this.style.display='none'"
+          >
+          <div class="term-brand">
+            <div class="term-os">LARVINIA-OS v4.2 // ЗАЩИЩЁННЫЙ ТЕРМИНАЛ ГРК-01</div>
+            <div class="term-sub">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ ЛАРВИНИИ — ЦЕНТРАЛЬНЫЙ АРХИВ</div>
+          </div>
         </div>
+
         <div class="term-controls">
           <span id="user-badge" class="user-badge">ДОПУСК: ---</span>
           <button id="theme-toggle" type="button" class="term-btn">[ЭКРАН: ЗЕЛЁНЫЙ]</button>
@@ -99,26 +142,38 @@
         </div>
       </header>
 
-      <div class="term-layout">
-        <aside class="term-sidebar">
-          <div class="panel-title">&gt; КАТАЛОГ ОБЪЕДИНЕНИЙ [06]</div>
-          <nav id="faction-nav" class="faction-nav" aria-label="Внутренние фракции"></nav>
+      <nav class="term-tabs" aria-label="Разделы терминала">
+        <button type="button" class="tab-btn active" data-tab="lore">[01] ГОСУДАРСТВО И ЛОР</button>
+        <button type="button" class="tab-btn" data-tab="factions">[02] ФРАКЦИИ (6)</button>
+        <button type="button" class="tab-btn" data-tab="population">[03] СОСТАВ (320)</button>
+        <button type="button" class="tab-btn" data-tab="ministries">[04] ВЕДОМСТВА</button>
+        <button type="button" class="tab-btn" data-tab="classified">[05] СПЕЦДОСТУП</button>
+      </nav>
 
-          <div class="sidebar-meta">
-            <div class="meta-line"><span>ОБЪЕКТ</span><span>БУНКЕР ГРК-01</span></div>
-            <div class="meta-line"><span>СВЯЗЬ</span><span>ЛОКАЛЬНАЯ СЕТЬ</span></div>
-            <div class="meta-line"><span>АРХИВ</span><span>СОВ. СЕКРЕТНО</span></div>
-            <div class="meta-hint">Навигация: клик или стрелки ↑ ↓</div>
+      <div class="term-body">
+        <section id="tab-lore" class="tab-panel active"></section>
+
+        <section id="tab-factions" class="tab-panel">
+          <div class="factions-split">
+            <aside class="term-sidebar">
+              <div class="panel-title">&gt; ВНУТРЕННИЕ ОБЪЕДИНЕНИЯ [06]</div>
+              <div id="faction-nav" class="faction-nav"></div>
+              <div class="sidebar-hint">Навигация: клик или стрелки ↑ ↓</div>
+            </aside>
+            <div id="dossier-content" class="term-dossier" tabindex="0"></div>
           </div>
-        </aside>
+        </section>
 
-        <main id="dossier-content" class="term-dossier" tabindex="0"></main>
+        <section id="tab-population" class="tab-panel"></section>
+        <section id="tab-ministries" class="tab-panel"></section>
+        <section id="tab-classified" class="tab-panel"></section>
       </div>
 
       <footer class="term-footer">
-        <span>СТАТУС: КОНТУР ЗАМКНУТ</span>
-        <span>ПРОТОКОЛ ХРАНЕНИЯ: 07-А</span>
-        <span id="term-clock">СИСТЕМА АКТИВНА</span>
+        <span>ПЕРИМЕТР: ГЕРМЕТИЧЕН</span>
+        <span>ВНЕШНЯЯ СВЯЗЬ: НЕТ СИГНАЛА</span>
+        <span>ЛИЧНЫЙ СОСТАВ: 320 ЧЕЛ.</span>
+        <span id="term-clock">00:00:00</span>
       </footer>
     </div>
   </div>
