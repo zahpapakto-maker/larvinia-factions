@@ -4,7 +4,7 @@ const STATE_LORE = {
     "Государственный консерватизм, легализм и централизованное управление. Управление опирается на довоенную конституцию, свод законов и административные регламенты, рассматривая себя как законного правопреемника довоенной Ларвинии. Главная цель — сохранение государственных институтов, восстановление правопорядка и постепенное возвращение утраченных территорий под единое гражданское управление.",
   leader: {
     name: "Андрей Валентайн",
-    rank: "Председатель Государственного совета (исполняющий обязанности Президента Ларвинии)",
+    rank: "Председатель Государственного совета (и.о. Президента Ларвинии)",
     note:
       "Формально наделён высшей исполнительной властью по чрезвычайному протоколу о преемственности, однако на практике опирается на Государственный совет и вынужден удерживать баланс между ведомствами."
   },
@@ -33,6 +33,204 @@ const STATE_LORE = {
   ]
 };
 
+const BUNKER_FLOORS = [
+  {
+    id: "L1",
+    label: "УРОВЕНЬ -1: ПЕРИМЕТР И ГОССОВЕТ",
+    depth: "-24 МЕТРА • ПРОТИВОУДАРНЫЙ СВОД",
+    rooms: [
+      {
+        id: "airlock",
+        code: "1A",
+        name: "ГЕРМОШЛЮЗ И КПП",
+        short: "ШЛЮЗ-01",
+        x: 34, y: 42, w: 162, h: 118,
+        clearance: "РЕЖИМ «КРАСНЫЙ»",
+        owner: "Министерство обороны",
+        staff: "28 чел. + 2 Протектрона",
+        status: "ГЕРМЕТИЧЕН",
+        desc: "Основная противовзрывная дверь, дезактивационная камера и огневые точки службы безопасности. Единственный выход на поверхность.",
+        log: "Журнал КПП: Давление в шлюзе в норме. Внешний фон стабильно повышен. Разведвыходы санкционируются только совместной подписью Госсовета и Минобороны."
+      },
+      {
+        id: "armory",
+        code: "1B",
+        name: "АРСЕНАЛ И КАРАУЛ",
+        short: "АРСЕНАЛ",
+        x: 34, y: 218, w: 162, h: 112,
+        clearance: "СЛУЖБА БЕЗОПАСНОСТИ",
+        owner: "Министерство обороны",
+        staff: "37 чел. (гарнизон и СБ)",
+        status: "УСИЛЕННАЯ ОХРАНА",
+        desc: "Оружейные комнаты, пункт мониторинга камер, казармы охраны и мастерская обслуживания карабинов и бронежилетов.",
+        log: "Сводка СБ: Расход патронов на стрельбище ограничен нормативом Минэкономики. Комитет государственного порядка настаивает на расширении штата караула."
+      },
+      {
+        id: "council",
+        code: "1C",
+        name: "ЗАЛ ГОССОВЕТА",
+        short: "ГОССОВЕТ",
+        x: 274, y: 42, w: 220, h: 126,
+        clearance: "КАТЕГОРИЯ «А»",
+        owner: "Государственный совет",
+        staff: "15 чел. (совет и аппарат)",
+        status: "АКТИВЕН",
+        desc: "Главный зал заседаний и рабочий кабинет Председателя Андрея Валентайна. Здесь проходят совещания глав ведомств и политические прения.",
+        log: "Протокол № 118: Повестка дня о подготовке первой экспедиции на поверхность вновь вызвала раскол между Союзом возрождения и Директоратом."
+      },
+      {
+        id: "comms",
+        code: "1D",
+        name: "УЗЕЛ ДАЛЬНЕЙ СВЯЗИ",
+        short: "РАДИОУЗЕЛ",
+        x: 274, y: 218, w: 220, h: 112,
+        clearance: "КАТЕГОРИЯ «А»",
+        owner: "Администрация / Наука",
+        staff: "Дежурная смена (4 чел.)",
+        status: "НЕТ ОТВЕТА",
+        desc: "Правительственные шифровальные стойки, резервные антенны и прослушивание эфира на довоенных частотах Ларвинии и посольств.",
+        log: "Дежурный радист: На частотах столицы тишина. В диапазоне пустоши периодически ловятся обрывки неидентифицированных передач, сигнал слабый."
+      }
+    ],
+    corridors: [
+      { x: 196, y: 86, w: 78, h: 32 },
+      { x: 196, y: 256, w: 78, h: 32 },
+      { x: 220, y: 86, w: 32, h: 202 }
+    ],
+    elevator: { x: 528, y: 150, w: 58, h: 74 }
+  },
+  {
+    id: "L2",
+    label: "УРОВЕНЬ -2: ВЕДОМСТВА И АРХИВ",
+    depth: "-42 МЕТРА • АДМИНИСТРАТИВНЫЙ ЯРУС",
+    rooms: [
+      {
+        id: "ministries_wing",
+        code: "2A",
+        name: "КРЫЛО МИНИСТЕРСТВ",
+        short: "ВЕДОМСТВА",
+        x: 34, y: 42, w: 212, h: 122,
+        clearance: "СЛУЖЕБНЫЙ",
+        owner: "МВД и Минэкономики",
+        staff: "35 чел. (чиновники)",
+        status: "РАБОЧИЙ РЕЖИМ",
+        desc: "Кабинеты учёта граждан, ордерный стол Минэкономики, канцелярия и комиссия по нормированию пайков и деталей.",
+        log: "Минэкономики: Выдача довоенных деталей++ переведена на индивидуальное согласование. Остаток стимуляторов в резерве — на особом контроле."
+      },
+      {
+        id: "archive",
+        code: "2B",
+        name: "НАЦИОНАЛЬНЫЙ АРХИВ",
+        short: "АРХИВ",
+        x: 294, y: 42, w: 200, h: 122,
+        clearance: "ОСОБЫЙ ДОПУСК",
+        owner: "Национальный архив",
+        staff: "Архивисты и юристы",
+        status: "КЛИМАТ-КОНТРОЛЬ",
+        desc: "Огнеупорное хранилище конституции, сводов законов, дипломатических папок, карт довоенных городов и реестров убежищ Ларвинии.",
+        log: "Записка архивариуса: Запрошены схемы старой железной дороги и бывших посольств Ларвинии в Сциуле и Ньюсейте."
+      },
+      {
+        id: "medbay",
+        code: "2C",
+        name: "МЕДИЦИНСКИЙ БЛОК",
+        short: "МЕДБЛОК",
+        x: 34, y: 216, w: 212, h: 114,
+        clearance: "ОБЩИЙ",
+        owner: "Медицинский отдел",
+        staff: "20 чел. (врачи и фельдшеры)",
+        status: "ШТАТНО",
+        desc: "Операционная, изолятор, палата лучевой терапии и склад строгого учёта Антирадина, Стимуляторов и базовых препаратов.",
+        log: "Главврач: Запасы Антирадина стабильны, но при регулярных вылазках на поверхность расход вырастет втрое."
+      },
+      {
+        id: "warehouse",
+        code: "2D",
+        name: "ЦЕНТРАЛЬНЫЕ СКЛАДЫ",
+        short: "СКЛАДЫ",
+        x: 294, y: 216, w: 200, h: 114,
+        clearance: "ОРДЕР МИНЭКОНОМИКИ",
+        owner: "Отдел снабжения",
+        staff: "25 чел. (снабжение)",
+        status: "НОРМИРОВАНИЕ",
+        desc: "Хранилище консервов, очищенной воды, униформы, инструментов и разобранных узлов для ремонта оборудования.",
+        log: "Кладовая № 4: Запасов продовольствия при текущем рационе хватает, но дефицит запасных фильтров и электроники нарастает."
+      }
+    ],
+    corridors: [
+      { x: 246, y: 86, w: 48, h: 32 },
+      { x: 246, y: 256, w: 48, h: 32 },
+      { x: 254, y: 86, w: 32, h: 202 }
+    ],
+    elevator: { x: 528, y: 150, w: 58, h: 74 }
+  },
+  {
+    id: "L3",
+    label: "УРОВЕНЬ -3: ЖИЛОЙ И ТЕХНИЧЕСКИЙ",
+    depth: "-64 МЕТРА • ЖИЗНЕОБЕСПЕЧЕНИЕ",
+    rooms: [
+      {
+        id: "living",
+        code: "3A",
+        name: "ЖИЛОЙ СЕКТОР И СТОЛОВАЯ",
+        short: "ЖИЛОЙ БЛОК",
+        x: 34, y: 42, w: 216, h: 128,
+        clearance: "ОБЩИЙ",
+        owner: "Гражданская администрация",
+        staff: "85 чел. (семьи и жители)",
+        status: "ПЛОТНОЕ ЗАСЕЛЕНИЕ",
+        desc: "Жилые блоки сотрудников и их семей, общая столовая, учебный класс для поколения, родившегося уже в комплексе.",
+        log: "Наблюдение МВД: В жилом секторе всё чаще собираются сторонники Лиги новой республики и Лиги обновления."
+      },
+      {
+        id: "science",
+        code: "3B",
+        name: "СЕКТОР МИННАУКИ",
+        short: "МИННАУКИ",
+        x: 298, y: 42, w: 196, h: 128,
+        clearance: "ТЕХНИЧЕСКИЙ",
+        owner: "Министерство науки",
+        staff: "35 чел. (учёные и инженеры)",
+        status: "АКТИВЕН",
+        desc: "Лаборатории диагностики, мастерская обслуживания уцелевших Протектронов и Мистеров Помощников, конструкторский отдел.",
+        log: "Инженерный отчёт: Мистер Помощник № 4 восстановлен после замены сервопривода. База технократов Центрального директората."
+      },
+      {
+        id: "reactor",
+        code: "3C",
+        name: "ЭНЕРГОУЗЕЛ И ФИЛЬТРАЦИЯ",
+        short: "РЕАКТОР",
+        x: 34, y: 218, w: 216, h: 112,
+        clearance: "ТЕХДОПУСК",
+        owner: "Миннауки / Энергетики",
+        staff: "20 чел. (инженеры смены)",
+        status: "НАГРУЗКА 78%",
+        desc: "Основной генераторный зал, замкнутый контур очистки воздуха и скважинные насосы питьевой воды.",
+        log: "Смена № 2: Работает без сбоев, но резервный теплообменник требует профилактической замены прокладок."
+      },
+      {
+        id: "workshops",
+        code: "3D",
+        name: "РЕМОНТНЫЕ ЦЕХА",
+        short: "МАСТЕРСКИЕ",
+        x: 298, y: 218, w: 196, h: 112,
+        clearance: "СЛУЖЕБНЫЙ",
+        owner: "Служба эксплуатации",
+        staff: "20 чел. (рабочие)",
+        status: "ШТАТНО",
+        desc: "Токарные станки, переработка простых деталей в детали+, ремонт труб, вентиляции и бытовых систем комплекса.",
+        log: "Мастер цеха: Из металлолома удаётся вытачивать простые узлы, но точную довоенную электронику здесь не сделать."
+      }
+    ],
+    corridors: [
+      { x: 250, y: 88, w: 48, h: 32 },
+      { x: 250, y: 258, w: 48, h: 32 },
+      { x: 258, y: 88, w: 32, h: 202 }
+    ],
+    elevator: { x: 528, y: 150, w: 58, h: 74 }
+  }
+];
+
 const POPULATION_DATA = [
   { label: "Гражданское население и семьи сотрудников", count: 85 },
   { label: "Военная охрана и служба безопасности", count: 65 },
@@ -45,68 +243,68 @@ const POPULATION_DATA = [
 
 const BUNKER_SYSTEMS = [
   {
-    name: "ЭНЕРГОУЗЕЛ КОМПЛЕКСА",
-    state: "ШТАТНО (78%)",
-    note: "Требуется бережный расход ресурса охлаждения; замена довоенных узлов невозможна без вылазок."
+    name: "ЭНЕРГОУЗЕЛ ГРК-01",
+    state: "78% / НОРМА",
+    note: "Работает в экономичном режиме; замена довоенных контуров невозможна без поставок с поверхности."
   },
   {
-    name: "СИСТЕМА ФИЛЬТРАЦИИ И ВОДЫ",
+    name: "ВОДА И ВЕНТИЛЯЦИЯ",
     state: "СТАБИЛЬНО",
-    note: "Обслуживается техниками Министерства науки и ремонтными Мистерами Помощниками."
+    note: "Замкнутый цикл очистки. Обслуживается дежурной сменой Миннауки и Мистерами Помощниками."
   },
   {
-    name: "ПАРК АВТОМАТИКИ",
-    state: "ОГРАНИЧЕН",
-    note: "В строю уцелевшие довоенные Протектроны охраны и бытовые Мистеры Помощники."
+    name: "АВТОМАТИКА",
+    state: "ОГРАНИЧЕНА",
+    note: "Несколько уцелевших Протектронов у гермошлюза и бытовые Мистеры Помощники на ярусах -2 и -3."
   },
   {
-    name: "ЗАПАСЫ МЕДИКАМЕНТОВ И ДЕТАЛЕЙ++",
+    name: "МЕДИКАМЕНТЫ И ДЕТАЛИ++",
     state: "СТРОГИЙ УЧЁТ",
-    note: "Стимуляторы, Антирадин и довоенные узлы выдаются исключительно по ордерам Минэкономики."
+    note: "Стимуляторы, Антирадин и довоенные узлы выдаются только по ордерам Министерства экономики."
   },
   {
-    name: "ПРАВИТЕЛЬСТВЕННАЯ РАДИОСВЯЗЬ",
-    state: "НЕТ ОТВЕТА",
-    note: "Внешние ретрансляторы и довоенные посольства Ларвинии молчат со времён Великой войны."
+    name: "ВНЕШНЯЯ СВЯЗЬ",
+    state: "НЕТ СИГНАЛА",
+    note: "Ретрансляторы столицы и посольств молчат с первых суток после Великой войны."
   }
 ];
 
 const MINISTRIES = [
   {
-    code: "ВЕД-01",
-    name: "Государственный совет и Администрация",
-    desc: "Высший коллегиальный орган комплекса. Принимает распоряжения, распределяет полномочия и удерживает равновесие между внутренними политическими блоками.",
-    meta: "Штат: 15 чел. • Председатель: А. Валентайн"
+    code: "01",
+    name: "Государственный совет",
+    role: "Высшее руководство, выпуск распоряжений, удержание баланса между ведомствами и политическими блоками.",
+    staff: "15 чел. (Председатель — А. Валентайн)"
   },
   {
-    code: "ВЕД-02",
+    code: "02",
     name: "Министерство обороны",
-    desc: "Формирует внутреннюю службу охраны, отвечает за герметичный периметр, состояние арсенала, боевую подготовку и планы будущих вылазок на поверхность.",
-    meta: "Опора: 65 бойцов охраны и СБ"
+    role: "Внутренняя служба охраны, контроль гермошлюза, состояние арсенала и подготовка возможных вылазок.",
+    staff: "65 чел. (охрана и СБ)"
   },
   {
-    code: "ВЕД-03",
+    code: "03",
     name: "Министерство внутренних дел",
-    desc: "Следит за соблюдением режима, внутренним порядком, учётом 320 жителей бункера и исполнением довоенных административных регламентов.",
-    meta: "Контур: дисциплина, реестры и безопасность"
+    role: "Внутренняя дисциплина, соблюдение режима секретности и учёт всех 320 жителей комплекса.",
+    staff: "Входит в состав ведомств (35 чел.)"
   },
   {
-    code: "ВЕД-04",
+    code: "04",
     name: "Министерство экономики",
-    desc: "Ведёт поштучный учёт пайков, медикаментов, инструментов и деталей. Планирует нормирование и распределение ресурсов между секторами.",
-    meta: "Контур: склады, пайки, ремонтные фонды"
+    role: "Поштучный учёт пайков, медикаментов и запасных деталей, распределение фондов и работа складов.",
+    staff: "Ведомства + 45 рабочих и снабжения"
   },
   {
-    code: "ВЕД-05",
+    code: "05",
     name: "Министерство науки",
-    desc: "Поддерживает генераторы, очистку воздуха и воды, диагностирует электронику и обслуживает довоенных Протектронов с Мистерами Помощниками.",
-    meta: "Штат: 55 учёных, инженеров и техников"
+    role: "Поддержка генераторов, фильтрации воздуха и воды, обслуживание Протектронов и Мистеров Помощников.",
+    staff: "55 учёных, инженеров и техников"
   },
   {
-    code: "ВЕД-06",
+    code: "06",
     name: "Национальный архив",
-    desc: "Хранит довоенную конституцию, свод законов, дипломатические бумаги, перечни убежищ и технические схемы инфраструктуры Ларвинии.",
-    meta: "Статус: главный стратегический актив ФУЛ"
+    role: "Хранение довоенной конституции, законов, реестров, дипломатических бумаг и схем инфраструктуры Ларвинии.",
+    staff: "Закрытый сектор уровня -2"
   }
 ];
 
@@ -258,24 +456,24 @@ const CLASSIFIED_FILES = [
     tag: "АРХИВНЫЙ ЖУРНАЛ // ДЕНЬ 03 ПОСЛЕ ГЕРМЕТИЗАЦИИ",
     title: "Протокол потери внешней связи",
     paragraphs: [
-      "Узел дальней связи зафиксировал полное прекращение несущих частот столицы и региональных округов. Контрольные вызовы в довоенные посольства Ларвинии в Сциуле и Ньюсейте остались без ответа.",
-      "Решением оставшегося состава кабинета комплекс переведён в режим автономного сохранения государственности. Внешние шлюзы заблокированы до стабилизации радиационного фона."
+      "Узел дальней связи зафиксировал исчезновение несущих частот столицы и военных округов. Контрольные вызовы в довоенные посольства Ларвинии в Сциуле и Ньюсейте остались без ответа.",
+      "Решением оставшегося состава кабинета ГРК-01 переведён в режим автономного сохранения государственности. Гермошлюз уровня -1 заблокирован до особого распоряжения."
     ]
   },
   {
-    tag: "ЗАКРЫТАЯ СВОДКА МИНЭКОНОМИКИ // ОПИСЬ РЕЗЕРВА",
-    title: "Состояние довоенных фондов",
+    tag: "ЗАКРЫТАЯ СВОДКА МИНЭКОНОМИКИ // РЕЗЕРВНЫЙ ФОНД",
+    title: "Дефицит довоенных деталей высокой точности",
     paragraphs: [
-      "Запас довоенных деталей высокой точности (категория ++) не восполняется внутри бункера. Ремонт генераторов и автоматики ведётся за счёт снятия узлов со списанных машин.",
-      "Рекомендация Госсовету: в ближайшие циклы подготовить разведывательно-снабженческую группу под прикрытием службы безопасности для оценки обстановки на поверхности."
+      "Запас довоенных деталей категории ++ внутри бункера не восполняется. Ремонт систем охлаждения и автоматики ведётся за счёт снятия узлов со списанных машин.",
+      "Заключение: в обозримом сроке потребуется выход разведывательно-снабженческой группы под прикрытием службы безопасности."
     ]
   },
   {
-    tag: "АНАЛИТИЧЕСКАЯ ЗАПИСКА // СЕКТОР УЧЁТА",
-    title: "Политическое равновесие при А. Валентайне",
+    tag: "АНАЛИТИЧЕСКАЯ ЗАПИСКА // АППАРАТ ГОССОВЕТА",
+    title: "Хрупкий баланс при А. Валентайне",
     paragraphs: [
-      "Председатель Государственного совета Андрей Валентайн удерживает работоспособность аппарата за счёт компромиссов между старым чиновничеством, силовым блоком и технократами.",
-      "Любой резкий шаг — от объявления чрезвычайного режима до созыва нового учредительного собрания — грозит нарушить хрупкий баланс среди 320 обитателей комплекса."
+      "Председатель Государственного совета Андрей Валентайн удерживает управляемость комплекса за счёт лавирования между старыми чиновниками, силовым блоком и технократами.",
+      "Любая резкая реформа или введение постоянного чрезвычайного положения способна расколоть 320 обитателей комплекса."
     ]
   }
 ];
@@ -287,14 +485,16 @@ const HACK_WORDS = [
 ];
 
 const THEMES = [
-  { id: "green", label: "[ЭКРАН: ЗЕЛЁНЫЙ]" },
-  { id: "amber", label: "[ЭКРАН: ЯНТАРЬ]" },
-  { id: "white", label: "[ЭКРАН: АРХИВ]" }
+  { id: "green", label: "ЛЮМИНОФОР: ЗЕЛЁНЫЙ" },
+  { id: "amber", label: "ЛЮМИНОФОР: ЯНТАРЬ" },
+  { id: "white", label: "ЛЮМИНОФОР: АРХИВ" }
 ];
 
 const state = {
   activeTab: "lore",
   activeFaction: 0,
+  activeFloorIndex: 0,
+  activeRoomId: "council",
   themeIndex: 0,
   soundEnabled: true,
   audioCtx: null,
@@ -348,29 +548,29 @@ function playStampSound() {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = "triangle";
-  osc.frequency.setValueAtTime(150, now);
-  osc.frequency.exponentialRampToValueAtTime(34, now + 0.14);
-  gain.gain.setValueAtTime(0.5, now);
+  osc.frequency.setValueAtTime(140, now);
+  osc.frequency.exponentialRampToValueAtTime(32, now + 0.14);
+  gain.gain.setValueAtTime(0.52, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
   osc.stop(now + 0.18);
 
-  const bufferSize = Math.floor(ctx.sampleRate * 0.09);
+  const bufferSize = Math.floor(ctx.sampleRate * 0.085);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
   }
   const noise = ctx.createBufferSource();
   noise.buffer = buffer;
   const filter = ctx.createBiquadFilter();
   filter.type = "lowpass";
-  filter.frequency.value = 620;
+  filter.frequency.value = 540;
   const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.35, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+  noiseGain.gain.setValueAtTime(0.36, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
   noise.connect(filter);
   filter.connect(noiseGain);
   noiseGain.connect(ctx.destination);
@@ -385,9 +585,9 @@ function playWoodReturnSound() {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = "sine";
-  osc.frequency.setValueAtTime(220, now);
-  osc.frequency.exponentialRampToValueAtTime(95, now + 0.06);
-  gain.gain.setValueAtTime(0.16, now);
+  osc.frequency.setValueAtTime(210, now);
+  osc.frequency.exponentialRampToValueAtTime(92, now + 0.06);
+  gain.gain.setValueAtTime(0.15, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
   osc.connect(gain);
   gain.connect(ctx.destination);
@@ -395,7 +595,7 @@ function playWoodReturnSound() {
   osc.stop(now + 0.075);
 }
 
-function playKeyBlip(freq = 740) {
+function playKeyBlip(freq = 720) {
   if (!state.soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -404,12 +604,12 @@ function playKeyBlip(freq = 740) {
   const gain = ctx.createGain();
   osc.type = "square";
   osc.frequency.setValueAtTime(freq, now);
-  gain.gain.setValueAtTime(0.04, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+  gain.gain.setValueAtTime(0.036, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
-  osc.stop(now + 0.034);
+  osc.stop(now + 0.032);
 }
 
 function returnStampToDock() {
@@ -417,13 +617,12 @@ function returnStampToDock() {
   draggableStamp.style.position = "";
   draggableStamp.style.left = "";
   draggableStamp.style.top = "";
-  draggableStamp.style.margin = "";
   stampDock.prepend(draggableStamp);
 }
 
 function isOverDropzone(x, y) {
   const rect = stampDropzone.getBoundingClientRect();
-  return x >= rect.left - 18 && x <= rect.right + 18 && y >= rect.top - 18 && y <= rect.bottom + 18;
+  return x >= rect.left - 20 && x <= rect.right + 20 && y >= rect.top - 20 && y <= rect.bottom + 20;
 }
 
 function executeStampSequence(agentName) {
@@ -434,7 +633,7 @@ function executeStampSequence(agentName) {
   draggableStamp.classList.remove("is-dragging");
   draggableStamp.classList.add("is-slamming");
   draggableStamp.style.left = `${rect.left + rect.width / 2 - draggableStamp.offsetWidth / 2}px`;
-  draggableStamp.style.top = `${rect.top + rect.height / 2 - draggableStamp.offsetHeight / 2}px`;
+  draggableStamp.style.top = `${rect.top + rect.height / 2 - draggableStamp.offsetHeight / 2 - 10}px`;
 
   setTimeout(() => {
     playStampSound();
@@ -444,18 +643,18 @@ function executeStampSequence(agentName) {
     void paperSheet.offsetWidth;
     paperSheet.classList.add("sheet-shake");
 
-    gateStatus.textContent = "ОТТИСК ПРИНЯТ. ЗАПУСК ТЕРМИНАЛА LARVINIA-OS...";
+    gateStatus.textContent = "ПЕЧАТЬ ЗАСВИДЕТЕЛЬСТВОВАНА. ПОДКЛЮЧЕНИЕ К LARVINIA-OS...";
     gateStatus.className = "gate-status is-ok";
     sessionStorage.setItem("ful_agent_name", agentName);
-  }, 90);
+  }, 85);
 
   setTimeout(() => {
     returnStampToDock();
-  }, 460);
+  }, 440);
 
   setTimeout(() => {
     runBootSequence(agentName);
-  }, 950);
+  }, 920);
 }
 
 let dragState = null;
@@ -488,7 +687,7 @@ draggableStamp.addEventListener("pointermove", (event) => {
   draggableStamp.style.top = `${y}px`;
 
   const centerX = x + draggableStamp.offsetWidth / 2;
-  const centerY = y + draggableStamp.offsetHeight / 2;
+  const centerY = y + draggableStamp.offsetHeight * 0.72;
   stampDropzone.classList.toggle("is-over", isOverDropzone(centerX, centerY));
 });
 
@@ -496,7 +695,7 @@ function finishDrag(event) {
   if (!dragState || event.pointerId !== dragState.pointerId) return;
   const rect = draggableStamp.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height / 2;
+  const centerY = rect.top + rect.height * 0.72;
   const droppedInside = isOverDropzone(centerX, centerY);
 
   stampDropzone.classList.remove("is-over");
@@ -515,7 +714,7 @@ function finishDrag(event) {
     nameInput.classList.remove("input-error");
     void nameInput.offsetWidth;
     nameInput.classList.add("input-error");
-    gateStatus.textContent = "ОТКАЗ: сначала впишите ФИО в документ, затем ставьте печать.";
+    gateStatus.textContent = "ОТКАЗ: сначала впишите ФИО в бланк, затем ставьте печать.";
     gateStatus.className = "gate-status is-error";
     nameInput.focus();
     return;
@@ -532,7 +731,7 @@ draggableStamp.addEventListener("keydown", (event) => {
     event.preventDefault();
     const cleanName = nameInput.value.trim();
     if (!cleanName) {
-      gateStatus.textContent = "ОТКАЗ: сначала впишите ФИО в документ.";
+      gateStatus.textContent = "ОТКАЗ: сначала впишите ФИО в бланк.";
       gateStatus.className = "gate-status is-error";
       nameInput.focus();
       return;
@@ -548,10 +747,10 @@ draggableStamp.addEventListener("keydown", (event) => {
 
 nameInput.addEventListener("input", () => {
   const val = nameInput.value.trim();
-  liveSignature.textContent = val || "—";
+  liveSignature.textContent = val || "\u00A0";
   if (val) {
     nameInput.classList.remove("input-error");
-    gateStatus.textContent = "Бланк заполнен. Перетащите печать со стола на поле «М.П.».";
+    gateStatus.textContent = "Бланк заполнен. Перетащите штемпель на поле «М. П.».";
     gateStatus.className = "gate-status";
   }
 });
@@ -561,18 +760,18 @@ function runBootSequence(agentName) {
   bootLog.textContent = "";
 
   const lines = [
-    "LARVINIA-OS v4.2 // ИНИЦИАЛИЗАЦИЯ ЯДРА...",
-    "ПРОВЕРКА ПРОТОКОЛА ПРЕЕМСТВЕННОСТИ ГРК-01 [OK]",
-    `ЗАЯВИТЕЛЬ: ${agentName.toUpperCase()} // КАТЕГОРИЯ «А» [ПОДТВЕРЖДЕНО]`,
-    "ПОДКЛЮЧЕНИЕ К НАЦИОНАЛЬНОМУ АРХИВУ ФУЛ...",
-    "СИГНАЛ ВНЕШНИХ РЕТРАНСЛЯТОРОВ: ОТСУТСТВУЕТ",
-    "ЗАГРУЗКА РЕЕСТРОВ ГОССОВЕТА... ГОТОВО."
+    "LARVINIA-OS v4.2 // ЗАПУСК ТЕРМИНАЛА ГРК-01",
+    "ПРОВЕРКА ДОПУСКА КАТЕГОРИИ «А» ................ [OK]",
+    `ПОЛЬЗОВАТЕЛЬ: ${agentName.toUpperCase()}`,
+    "МОНТИРОВАНИЕ КАТАЛОГА НАЦИОНАЛЬНОГО АРХИВА .... [OK]",
+    "СИГНАЛ ВНЕШНИХ РЕТРАНСЛЯТОРОВ ................. [НЕТ]",
+    "ПЕРЕХОД В РАБОЧИЙ РЕЖИМ..."
   ];
 
   let idx = 0;
   const timer = setInterval(() => {
     bootLog.textContent += (idx > 0 ? "\n" : "") + lines[idx];
-    playKeyBlip(520 + idx * 45);
+    playKeyBlip(500 + idx * 42);
     idx += 1;
 
     if (idx >= lines.length) {
@@ -580,9 +779,9 @@ function runBootSequence(agentName) {
       setTimeout(() => {
         bootOverlay.classList.add("hidden");
         openTerminal(agentName);
-      }, 360);
+      }, 340);
     }
-  }, 190);
+  }, 180);
 }
 
 function renderLoreTab() {
@@ -591,49 +790,47 @@ function renderLoreTab() {
   const vectorsHtml = STATE_LORE.vectors
     .map(
       (v) => `
-      <div class="vector-card">
-        <div class="vector-title">&gt; ${v.title}</div>
-        <div class="vector-desc">${v.desc}</div>
-      </div>`
+      <tr>
+        <td>&gt; ${v.title}</td>
+        <td>${v.desc}</td>
+      </tr>`
     )
     .join("");
 
   el.innerHTML = `
-    <div class="dossier-head">
-      <div class="dossier-code">ГОСУДАРСТВЕННЫЙ РЕЕСТР // КАРТОЧКА ОРГАНИЗАЦИИ</div>
-      <h2 class="dossier-title">${STATE_LORE.title}</h2>
-      <span class="dossier-role">ПРАВИТЕЛЬСТВЕННЫЙ КОМПЛЕКС ГРК-01</span>
+    <div class="sec-bar">
+      <h2>${STATE_LORE.title}</h2>
+      <span class="sec-code">ОБЪЕКТ: ГРК-01 // ГОСУДАРСТВЕННЫЙ РЕЕСТР</span>
     </div>
 
-    <div class="lore-hero">
-      <div class="info-box">
-        <div class="info-box-label">ПОЛИТИЧЕСКИЙ КУРС</div>
-        <div class="info-box-value">${STATE_LORE.policy}</div>
+    <div class="lore-columns">
+      <div>
+        <div class="term-block-title">ПОЛИТИЧЕСКИЙ КУРС</div>
+        <div class="prose-col" style="margin-bottom: 18px;">
+          <p>${STATE_LORE.policy}</p>
+        </div>
+
+        <div class="term-block-title">ПРЕДЫСТОРИЯ КОМПЛЕКСА</div>
+        <div class="prose-col">${historyHtml}</div>
       </div>
 
-      <aside class="leader-card">
-        <img
-          src="assets/emblem.png"
-          alt="Герб Ларвинии"
-          class="leader-card-emblem"
-          onerror="this.style.display='none'"
-        >
-        <div class="info-box-label">ГЛАВА ГОСАППАРАТА</div>
-        <div class="leader-name">${STATE_LORE.leader.name}</div>
-        <div class="leader-rank">${STATE_LORE.leader.rank}</div>
-        <div class="info-box-value">${STATE_LORE.leader.note}</div>
+      <aside class="leader-dossier">
+        <div class="term-block-title">ГЛАВА ГОСАППАРАТА</div>
+        <div class="leader-head">
+          <img src="assets/emblem.png" alt="Герб ФУЛ" onerror="this.style.display='none'">
+          <div>
+            <div class="leader-name">${STATE_LORE.leader.name}</div>
+            <div class="leader-sub">${STATE_LORE.leader.rank}</div>
+          </div>
+        </div>
+        <p>${STATE_LORE.leader.note}</p>
       </aside>
     </div>
 
-    <section class="dossier-section">
-      <h3 class="section-heading">&gt; ПРЕДЫСТОРИЯ КОМПЛЕКСА</h3>
-      <div class="history-text">${historyHtml}</div>
-    </section>
-
-    <section class="dossier-section">
-      <h3 class="section-heading">&gt; ЧЕТЫРЕ НАПРАВЛЕНИЯ РАЗВИТИЯ В КУЛУАРАХ</h3>
-      <div class="vectors-grid">${vectorsHtml}</div>
-    </section>
+    <div class="term-block-title">ЧЕТЫРЕ НАПРАВЛЕНИЯ В КУЛУАРАХ ВЕДОМСТВ</div>
+    <table class="vectors-table">
+      <tbody>${vectorsHtml}</tbody>
+    </table>
   `;
 }
 
@@ -656,44 +853,33 @@ function renderFactionNav() {
 }
 
 function renderFactionDossier(index) {
-  const faction = FACTIONS[index];
-  const historyHtml = faction.history.map((p) => `<p>${p}</p>`).join("");
-  const goalsHtml = faction.goals.map((g) => `<li>${g}</li>`).join("");
+  const f = FACTIONS[index];
+  const historyHtml = f.history.map((p) => `<p>${p}</p>`).join("");
+  const goalsHtml = f.goals.map((g) => `<li>${g}</li>`).join("");
 
   dossierContent.innerHTML = `
-    <article class="dossier-animate">
-      <div class="dossier-head">
-        <div class="dossier-code">${faction.code} // ЗАПИСЬ ${faction.numeral} ИЗ VI</div>
-        <h2 class="dossier-title">${faction.numeral}. ${faction.name}</h2>
-        <span class="dossier-role">${faction.subtitle}</span>
-      </div>
+    <div class="sec-bar">
+      <h2>${f.numeral}. ${f.name}</h2>
+      <span class="sec-code">${f.code} // ${f.subtitle.toUpperCase()}</span>
+    </div>
 
-      <div class="dossier-grid">
-        <div class="info-box">
-          <div class="info-box-label">ИДЕОЛОГИЯ</div>
-          <div class="info-box-value">${faction.ideology}</div>
-        </div>
-        <div class="info-box">
-          <div class="info-box-label">СТОРОННИКИ</div>
-          <div class="info-box-value">${faction.supporters}</div>
-        </div>
-      </div>
+    <table class="meta-table">
+      <tbody>
+        <tr><th>ИДЕОЛОГИЯ</th><td>${f.ideology}</td></tr>
+        <tr><th>СТОРОННИКИ</th><td>${f.supporters}</td></tr>
+      </tbody>
+    </table>
 
-      <section class="dossier-section">
-        <h3 class="section-heading">&gt; ИСТОРИЯ ОБЪЕДИНЕНИЯ</h3>
-        <div class="history-text">${historyHtml}</div>
-      </section>
+    <div class="term-block-title">ИСТОРИЯ ОБЪЕДИНЕНИЯ</div>
+    <div class="prose-col" style="margin-bottom: 20px;">${historyHtml}</div>
 
-      <section class="dossier-section">
-        <h3 class="section-heading">&gt; ПРОГРАММНЫЕ ЦЕЛИ</h3>
-        <ul class="goals-list">${goalsHtml}</ul>
-      </section>
+    <div class="term-block-title">ПРОГРАММНЫЕ ЦЕЛИ</div>
+    <ul class="goals-list">${goalsHtml}</ul>
 
-      <div class="slogan-box">
-        <div class="slogan-label">ОФИЦИАЛЬНЫЙ ЛОЗУНГ</div>
-        <div class="slogan-text">${faction.slogan}</div>
-      </div>
-    </article>
+    <div class="slogan-strip">
+      <span>ОФИЦИАЛЬНЫЙ ЛОЗУНГ</span>
+      <strong>${f.slogan}</strong>
+    </div>
   `;
 }
 
@@ -704,53 +890,177 @@ function selectFaction(index) {
   renderFactionDossier(index);
 }
 
+function renderMapTab() {
+  const el = document.getElementById("tab-map");
+  const floor = BUNKER_FLOORS[state.activeFloorIndex];
+  let room = floor.rooms.find((r) => r.id === state.activeRoomId);
+  if (!room) {
+    room = floor.rooms[0];
+    state.activeRoomId = room.id;
+  }
+
+  const floorBtns = BUNKER_FLOORS.map(
+    (fl, idx) => `
+      <button type="button" class="floor-btn ${idx === state.activeFloorIndex ? "active" : ""}" data-floor="${idx}">
+        ${fl.id} // ${fl.label.split(": ")[1]}
+      </button>
+    `
+  ).join("");
+
+  const corridorsSvg = floor.corridors
+    .map(
+      (c) =>
+        `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="rgba(0,0,0,0.55)" stroke="var(--p-dim)" stroke-width="1" stroke-dasharray="4 3" />`
+    )
+    .join("");
+
+  const roomsSvg = floor.rooms
+    .map((r) => {
+      const isActive = r.id === room.id;
+      const cx = r.x + r.w / 2;
+      const cy = r.y + r.h / 2;
+      return `
+        <g class="map-room ${isActive ? "active" : ""}" data-room="${r.id}">
+          <rect class="room-box" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" />
+          <text x="${r.x + 10}" y="${r.y + 19}" font-size="11" font-weight="700">[${r.code}]</text>
+          <text x="${cx}" y="${cy + 3}" text-anchor="middle" font-size="13" font-weight="700">${r.short}</text>
+          <text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="10" opacity="0.82">${r.status}</text>
+        </g>
+      `;
+    })
+    .join("");
+
+  const elev = floor.elevator;
+  const elevSvg = `
+    <g>
+      <line x1="494" y1="104" x2="${elev.x}" y2="${elev.y + 20}" stroke="var(--p-dim)" stroke-width="1.5" stroke-dasharray="3 3" />
+      <line x1="494" y1="274" x2="${elev.x}" y2="${elev.y + elev.h - 20}" stroke="var(--p-dim)" stroke-width="1.5" stroke-dasharray="3 3" />
+      <rect x="${elev.x}" y="${elev.y}" width="${elev.w}" height="${elev.h}" fill="rgba(0,0,0,0.6)" stroke="var(--p)" stroke-width="1.4" />
+      <line x1="${elev.x}" y1="${elev.y}" x2="${elev.x + elev.w}" y2="${elev.y + elev.h}" stroke="var(--p-dim)" stroke-width="1" />
+      <line x1="${elev.x + elev.w}" y1="${elev.y}" x2="${elev.x}" y2="${elev.y + elev.h}" stroke="var(--p-dim)" stroke-width="1" />
+      <text x="${elev.x + elev.w / 2}" y="${elev.y + elev.h + 15}" text-anchor="middle" fill="var(--p)" font-size="10" font-family="IBM Plex Mono, monospace">ЛИФТ Ш-1</text>
+    </g>
+  `;
+
+  el.innerHTML = `
+    <div class="map-split">
+      <div class="map-canvas-pane">
+        <div class="sec-bar" style="margin-bottom: 2px;">
+          <h2>${floor.label}</h2>
+          <span class="sec-code">${floor.depth}</span>
+        </div>
+
+        <div class="floor-bar">${floorBtns}</div>
+
+        <div class="blueprint-frame">
+          <svg viewBox="0 0 616 374" class="blueprint-svg" role="img" aria-label="Схема этажа бункера ГРК-01">
+            <rect x="14" y="14" width="588" height="346" fill="none" stroke="var(--p-dim)" stroke-width="2" />
+            <rect x="20" y="20" width="576" height="334" fill="none" stroke="var(--p-dim)" stroke-width="1" stroke-dasharray="8 6" />
+            <text x="26" y="34" fill="var(--p-mid)" font-size="9.5" font-family="IBM Plex Mono, monospace">СЕВЕР ▲ // ПЛАН БТИ ГРК-01 // МАСШТАБ 1:250</text>
+            ${corridorsSvg}
+            ${elevSvg}
+            ${roomsSvg}
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span>КЛИК ПО СЕКТОРУ — ПРОСМОТР СВОДКИ</span>
+          <span>ШАХТА ЛИФТА Ш-1 СВЯЗЫВАЕТ ВСЕ 3 ЯРУСА</span>
+        </div>
+      </div>
+
+      <aside class="map-info-pane">
+        <div>
+          <div class="sec-code" style="margin-bottom: 4px;">СЕКТОР ${room.code} // ${floor.id}</div>
+          <h3 style="font-size: 18px;">${room.name}</h3>
+        </div>
+
+        <table class="room-specs">
+          <tbody>
+            <tr><td>СТАТУС</td><td>${room.status}</td></tr>
+            <tr><td>ВЕДОМСТВО</td><td>${room.owner}</td></tr>
+            <tr><td>ДОПУСК</td><td>${room.clearance}</td></tr>
+            <tr><td>ПЕРСОНАЛ</td><td>${room.staff}</td></tr>
+          </tbody>
+        </table>
+
+        <div>
+          <div class="term-block-title">НАЗНАЧЕНИЕ СЕКТОРА</div>
+          <p class="room-note">${room.desc}</p>
+        </div>
+
+        <div>
+          <div class="term-block-title">ПОСЛЕДНЯЯ ЗАПИСЬ</div>
+          <div class="room-log">${room.log}</div>
+        </div>
+      </aside>
+    </div>
+  `;
+
+  el.querySelectorAll("[data-floor]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playKeyBlip(640);
+      state.activeFloorIndex = Number(btn.dataset.floor);
+      state.activeRoomId = BUNKER_FLOORS[state.activeFloorIndex].rooms[0].id;
+      renderMapTab();
+    });
+  });
+
+  el.querySelectorAll("[data-room]").forEach((node) => {
+    node.addEventListener("click", () => {
+      playKeyBlip(780);
+      state.activeRoomId = node.dataset.room;
+      renderMapTab();
+    });
+  });
+}
+
 function renderPopulationTab() {
   const el = document.getElementById("tab-population");
   const total = POPULATION_DATA.reduce((sum, item) => sum + item.count, 0);
 
   const barsHtml = POPULATION_DATA.map((item) => {
-    const percent = Math.round((item.count / total) * 100);
+    const pct = Math.round((item.count / total) * 100);
     return `
       <div class="pop-row">
-        <div class="pop-row-top">
+        <div class="pop-row-head">
           <span>${item.label}</span>
-          <strong>${item.count} чел. (${percent}%)</strong>
+          <strong>${item.count} чел. (${pct}%)</strong>
         </div>
-        <div class="pop-bar-track">
-          <div class="pop-bar-fill" style="width: ${Math.max(percent * 3.1, 8)}%"></div>
+        <div class="pop-bar">
+          <div class="pop-bar-fill" style="width: ${Math.max(pct * 3.1, 8)}%"></div>
         </div>
       </div>
     `;
   }).join("");
 
-  const systemsHtml = BUNKER_SYSTEMS.map(
-    (sys) => `
-    <div class="status-item">
-      <div class="status-item-top">
-        <span>${sys.name}</span>
-        <span>[${sys.state}]</span>
-      </div>
-      <div class="status-item-note">${sys.note}</div>
-    </div>
-  `
+  const sysRows = BUNKER_SYSTEMS.map(
+    (s) => `
+      <tr>
+        <td>
+          <strong>${s.name}</strong>
+          <span class="sys-note">${s.note}</span>
+        </td>
+        <td class="sys-state">[${s.state}]</td>
+      </tr>
+    `
   ).join("");
 
   el.innerHTML = `
-    <div class="dossier-head">
-      <div class="dossier-code">УЧЁТ МВД И МИНЭКОНОМИКИ // СВОДКА НАСЕЛЕНИЯ</div>
-      <h2 class="dossier-title">Численность комплекса: ${total} человек</h2>
-      <span class="dossier-role">РЕЖИМ АВТОНОМНОГО ОБЕСПЕЧЕНИЯ</span>
+    <div class="sec-bar">
+      <h2>Численность комплекса: ${total} человек</h2>
+      <span class="sec-code">УЧЁТ МВД И МИНЭКОНОМИКИ</span>
     </div>
 
-    <div class="pop-layout">
-      <div class="info-box">
-        <div class="info-box-label">РАСПРЕДЕЛЕНИЕ ПО КАТЕГОРИЯМ</div>
+    <div class="pop-split">
+      <div>
+        <div class="term-block-title">РАСПРЕДЕЛЕНИЕ ПО КАТЕГОРИЯМ</div>
         ${barsHtml}
       </div>
 
       <div>
-        <h3 class="section-heading">&gt; СОСТОЯНИЕ ПОДСИСТЕМ БУНКЕРА</h3>
-        <div class="status-list">${systemsHtml}</div>
+        <div class="term-block-title">ПОДСИСТЕМЫ ГРК-01</div>
+        <table class="sys-table"><tbody>${sysRows}</tbody></table>
       </div>
     </div>
   `;
@@ -758,24 +1068,34 @@ function renderPopulationTab() {
 
 function renderMinistriesTab() {
   const el = document.getElementById("tab-ministries");
-  const cardsHtml = MINISTRIES.map(
+  const rows = MINISTRIES.map(
     (m) => `
-    <article class="ministry-card">
-      <div class="ministry-code">${m.code}</div>
-      <h3 class="ministry-title">${m.name}</h3>
-      <p class="ministry-desc">${m.desc}</p>
-      <div class="ministry-meta">${m.meta}</div>
-    </article>
-  `
+      <tr>
+        <td><strong>${m.code}</strong></td>
+        <td><strong>${m.name}</strong></td>
+        <td>${m.role}</td>
+        <td>${m.staff}</td>
+      </tr>
+    `
   ).join("");
 
   el.innerHTML = `
-    <div class="dossier-head">
-      <div class="dossier-code">АДМИНИСТРАТИВНАЯ СТРУКТУРА // ГОСУДАРСТВЕННЫЙ АППАРАТ</div>
-      <h2 class="dossier-title">Сохранившиеся ведомства Ларвинии</h2>
-      <span class="dossier-role">ДЕЙСТВУЮЩИЙ СОСТАВ</span>
+    <div class="sec-bar">
+      <h2>Сохранившиеся ведомства Ларвинии</h2>
+      <span class="sec-code">СТРУКТУРА ГОСУДАРСТВЕННОГО АППАРАТА</span>
     </div>
-    <div class="ministries-grid">${cardsHtml}</div>
+
+    <table class="ministries-table">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>ВЕДОМСТВО</th>
+          <th>ЗОНА ОТВЕТСТВЕННОСТИ</th>
+          <th>СОСТАВ / БАЗА</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
   `;
 }
 
@@ -785,9 +1105,9 @@ function initHackGame() {
   state.hack.locked = false;
   state.hack.usedTokens = new Set();
   state.hack.logs = [
-    "> ОБНАРУЖЕН ШИФРОВАННЫЙ СЕКТОР НАЦИОНАЛЬНОГО АРХИВА.",
-    "> ВЫБЕРИТЕ ВЕРНЫЙ ПАРОЛЬ (6 СИМВОЛОВ).",
-    "> ПОДСКАЗКА: ПАРНЫЕ СКОБКИ В КОДЕ СНИМАЮТ ЛОЖНЫЕ ВАРИАНТЫ."
+    "> ДОСТУП К СЕКТОРУ «ОМЕГА» ОГРАНИЧЕН.",
+    "> ВЫБЕРИТЕ ВЕРНЫЙ ПАРОЛЬ (6 БУКВ).",
+    "> ПАРНЫЕ СКОБКИ УБИРАЮТ ЛОЖНЫЕ СЛОВА ИЛИ ВОЗВРАЩАЮТ ПОПЫТКИ."
   ];
 }
 
@@ -804,71 +1124,70 @@ function renderClassifiedTab() {
 
   if (state.classifiedUnlocked) {
     const filesHtml = CLASSIFIED_FILES.map(
-      (file) => `
-      <article class="secret-file">
-        <div class="secret-file-tag">${file.tag}</div>
-        <h4>${file.title}</h4>
-        ${file.paragraphs.map((p) => `<p>${p}</p>`).join("")}
-      </article>
-    `
+      (f) => `
+        <article class="secret-entry">
+          <div class="secret-meta">${f.tag}</div>
+          <h4>${f.title}</h4>
+          ${f.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+        </article>
+      `
     ).join("");
 
     el.innerHTML = `
-      <div class="dossier-head">
-        <div class="dossier-code">СЕКТОР «ОМЕГА» // ДОСТУП РАЗБЛОКИРОВАН</div>
-        <h2 class="dossier-title">Закрытые документы Национального архива</h2>
-        <span class="dossier-role">ГРИФ: ОСОБОЙ ВАЖНОСТИ</span>
+      <div class="sec-bar">
+        <h2>Сектор «Омега» — доступ открыт</h2>
+        <span class="sec-code">ГРИФ: ОСОБОЙ ВАЖНОСТИ</span>
       </div>
-      <div class="secret-files-grid">${filesHtml}</div>
+      <div class="secret-list">${filesHtml}</div>
     `;
     return;
   }
 
   if (!state.hack.target) initHackGame();
 
-  const brackets = ["[..]", "<#>", "{==}", "(::)"];
-  const lines = [];
-  for (let i = 0; i < HACK_WORDS.length; i += 2) {
-    const addr = "0xF" + (410 + i * 16).toString(16).toUpperCase();
-    const w1 = HACK_WORDS[i];
-    const w2 = HACK_WORDS[i + 1];
-    const br = brackets[i / 2] || "";
-    const w1Disabled = state.hack.usedTokens.has(w1) || state.hack.locked ? "disabled" : "";
-    const w2Disabled = state.hack.usedTokens.has(w2) || state.hack.locked ? "disabled" : "";
-    const brDisabled = state.hack.usedTokens.has(br) || state.hack.locked ? "disabled" : "";
+  const brackets = ["[..]", "<#>", "{==}", "(::)", "[::]", "<-->"];
+  const buildColumn = (startIdx) => {
+    let html = "";
+    for (let i = startIdx; i < startIdx + 6; i++) {
+      const addr = "0xF" + (400 + i * 12).toString(16).toUpperCase();
+      const word = HACK_WORDS[i];
+      const br = brackets[i % brackets.length];
+      const wDis = state.hack.usedTokens.has(word) || state.hack.locked ? "disabled" : "";
+      const bDis = state.hack.usedTokens.has(br + i) || state.hack.locked ? "disabled" : "";
+      html += `
+        <div class="hack-row">
+          <span class="hack-addr">${addr}</span>
+          <span>$%</span>
+          <button type="button" class="hack-token" data-word="${word}" ${wDis}>${word}</button>
+          <span>#</span>
+          ${i % 2 === 0 ? `<button type="button" class="hack-token" data-trick="${br + i}" data-label="${br}" ${bDis}>${br}</button>` : "<span>..::</span>"}
+        </div>
+      `;
+    }
+    return html;
+  };
 
-    lines.push(`
-      <div class="hack-line">
-        <span class="hack-addr">${addr}</span>
-        <span>$%</span>
-        <button type="button" class="hack-token" data-word="${w1}" ${w1Disabled}>${w1}</button>
-        <span>#@</span>
-        ${br ? `<button type="button" class="hack-token" data-trick="${br}" ${brDisabled}>${br}</button>` : "<span>::</span>"}
-        <span>!!</span>
-        <button type="button" class="hack-token" data-word="${w2}" ${w2Disabled}>${w2}</button>
-      </div>
-    `);
-  }
-
-  const squares = "■ ".repeat(state.hack.attempts).trim() || "НЕТ";
+  const blocks = "■ ".repeat(state.hack.attempts).trim() || "0";
   const logsHtml = state.hack.logs.map((line) => `<div>${line}</div>`).join("");
 
   el.innerHTML = `
-    <div class="dossier-head">
-      <div class="dossier-code">ЗАЩИТА НАЦИОНАЛЬНОГО АРХИВА // ТРЕБУЕТСЯ ПАРОЛЬ</div>
-      <h2 class="dossier-title">Терминал спецдоступа «Омега»</h2>
-      <span class="dossier-role">ПРОТОКОЛ ВЗЛОМА LARVINIA-OS</span>
+    <div class="sec-bar">
+      <h2>Терминал спецдоступа «Омега»</h2>
+      <span class="sec-code">ТРЕБУЕТСЯ АВТОРИЗАЦИЯ ПАРОЛЕМ</span>
     </div>
 
-    <div class="hack-grid">
-      <div class="hack-dump">${lines.join("")}</div>
+    <div class="hack-layout">
+      <div class="hack-columns">
+        <div>${buildColumn(0)}</div>
+        <div>${buildColumn(6)}</div>
+      </div>
 
-      <div class="hack-log-box">
-        <div class="hack-attempts">ПОПЫТОК ОСТАЛОСЬ (${state.hack.attempts}): ${squares}</div>
+      <div class="hack-console">
+        <div><strong>ПОПЫТОК ОСТАЛОСЬ (${state.hack.attempts}): ${blocks}</strong></div>
         <div class="hack-log">${logsHtml}</div>
         ${
           state.hack.locked
-            ? `<button id="hack-reset-btn" type="button" class="term-btn">[СБРОСИТЬ БЛОКИРОВКУ]</button>`
+            ? `<button id="hack-reset-btn" type="button" class="floor-btn">[СБРОСИТЬ БЛОКИРОВКУ]</button>`
             : ""
         }
       </div>
@@ -880,7 +1199,7 @@ function renderClassifiedTab() {
   });
 
   el.querySelectorAll("[data-trick]").forEach((btn) => {
-    btn.addEventListener("click", () => handleTrickClick(btn.dataset.trick));
+    btn.addEventListener("click", () => handleTrickClick(btn.dataset.trick, btn.dataset.label));
   });
 
   const resetBtn = document.getElementById("hack-reset-btn");
@@ -905,35 +1224,35 @@ function handleWordAttempt(word) {
     return;
   }
 
-  playKeyBlip(320);
+  playKeyBlip(300);
   state.hack.attempts -= 1;
   const likeness = countLikeness(word, state.hack.target);
-  state.hack.logs.unshift(`> ${word} — ОТКАЗ. СОВПАДЕНИЙ ПО ПОЗИЦИИ: ${likeness}/6`);
+  state.hack.logs.unshift(`> ${word} — ОТКАЗ. СОВПАДЕНИЙ: ${likeness}/6`);
 
   if (state.hack.attempts <= 0) {
     state.hack.locked = true;
-    state.hack.logs.unshift("> ТЕРМИНАЛ ЗАБЛОКИРОВАН. ВЫПОЛНИТЕ СБРОС ЗАЩИТЫ.");
+    state.hack.logs.unshift("> ТЕРМИНАЛ ЗАБЛОКИРОВАН. ВЫПОЛНИТЕ СБРОС.");
   }
 
   renderClassifiedTab();
 }
 
-function handleTrickClick(trick) {
+function handleTrickClick(trickId, label) {
   if (state.hack.locked) return;
-  state.hack.usedTokens.add(trick);
-  playKeyBlip(880);
+  state.hack.usedTokens.add(trickId);
+  playKeyBlip(860);
 
   if (state.hack.attempts < 4 && Math.random() < 0.35) {
     state.hack.attempts = 4;
-    state.hack.logs.unshift(`> ${trick} — ПОПЫТКИ ВОССТАНОВЛЕНЫ.`);
+    state.hack.logs.unshift(`> ${label} — ПОПЫТКИ ВОССТАНОВЛЕНЫ.`);
   } else {
     const duds = HACK_WORDS.filter((w) => w !== state.hack.target && !state.hack.usedTokens.has(w));
     if (duds.length > 0) {
       const removed = duds[Math.floor(Math.random() * duds.length)];
       state.hack.usedTokens.add(removed);
-      state.hack.logs.unshift(`> ${trick} — УДАЛЁН ЛОЖНЫЙ ПАРОЛЬ [${removed}].`);
+      state.hack.logs.unshift(`> ${label} — СНЯТ ЛОЖНЫЙ ПАРОЛЬ [${removed}].`);
     } else {
-      state.hack.logs.unshift(`> ${trick} — НЕТ ДАННЫХ.`);
+      state.hack.logs.unshift(`> ${label} — ПУСТО.`);
     }
   }
 
@@ -954,12 +1273,13 @@ function switchTab(tabId) {
 }
 
 function openTerminal(agentName) {
-  userBadge.textContent = `ДОПУСК: ${agentName.toUpperCase()}`;
+  userBadge.textContent = `СЕССИЯ: ${agentName.toUpperCase()}`;
   gateScreen.classList.add("hidden");
   terminalScreen.classList.remove("hidden");
   renderLoreTab();
   renderFactionNav();
   renderFactionDossier(state.activeFaction);
+  renderMapTab();
   renderPopulationTab();
   renderMinistriesTab();
   renderClassifiedTab();
@@ -983,7 +1303,7 @@ themeToggle.addEventListener("click", () => {
 
 soundToggle.addEventListener("click", () => {
   state.soundEnabled = !state.soundEnabled;
-  soundToggle.textContent = state.soundEnabled ? "[ЗВУК: ВКЛ]" : "[ЗВУК: ВЫКЛ]";
+  soundToggle.textContent = state.soundEnabled ? "ДИНАМИК: ВКЛ" : "ДИНАМИК: ВЫКЛ";
   if (state.soundEnabled) playKeyBlip();
 });
 
@@ -995,10 +1315,10 @@ resetGateBtn.addEventListener("click", () => {
   gateScreen.classList.remove("hidden");
   nameInput.disabled = false;
   nameInput.value = "";
-  liveSignature.textContent = "—";
+  liveSignature.textContent = "\u00A0";
   stampDropzone.classList.remove("is-stamped", "is-over");
   returnStampToDock();
-  gateStatus.textContent = "1. Впишите имя в бланк. 2. Перетащите печать со стола на поле «М.П.».";
+  gateStatus.textContent = "Впишите имя в бланк и перетащите печать на поле «М. П.».";
   gateStatus.className = "gate-status";
   nameInput.focus();
 });
@@ -1015,8 +1335,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 function updateClock() {
-  const now = new Date();
-  termClock.textContent = now.toTimeString().slice(0, 8);
+  termClock.textContent = new Date().toTimeString().slice(0, 8);
 }
 updateClock();
 setInterval(updateClock, 1000);
