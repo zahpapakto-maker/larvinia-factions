@@ -2,12 +2,19 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ФУЛ // Рабочее место ГРК-01</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ФУЛ // Кабинет учёта ГРК-01</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=IBM+Plex+Mono:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -49,8 +56,8 @@
           </header>
 
           <div class="paper-copy">
-            <p>Настоящим бланком удостоверяется личность сотрудника, получающего доступ к служебному терминалу ЛРВ-57, экземпляру Временного устава, рабочему журналу и посту радиоконтроля.</p>
-            <p>Вынос копий за гермошлюз уровня -1 запрещён чрезвычайным протоколом преемственности.</p>
+            <p>Настоящим бланком удостоверяется личность сотрудника, получающего доступ к терминалу ЛРВ-57, энергощиту яруса -4, лотку донесений, Временному уставу, блокноту и посту радиоконтроля «Волна-7».</p>
+            <p>Вынос копий за гермошлюз уровня 0 запрещён чрезвычайным протоколом преемственности.</p>
           </div>
 
           <div class="paper-form">
@@ -74,7 +81,7 @@
               <div class="sign-note">Подпись заявителя</div>
             </div>
 
-            <div id="stamp-dropzone" class="stamp-dropzone">
+            <div id="stamp-dropzone" class="stamp-dropzone" role="button" tabindex="0" aria-label="Поле для печати">
               <span class="dropzone-label">М. П.<br>МЕСТО ПЕЧАТИ</span>
               <div id="stamp-imprint" class="stamp-imprint" aria-hidden="true">
                 <svg viewBox="0 0 180 180" width="154" height="154" filter="url(#ink-grunge)">
@@ -100,7 +107,7 @@
             </div>
           </div>
 
-          <div id="gate-status" class="gate-status">Впишите имя в бланк и перетащите печать на поле «М. П.».</div>
+          <div id="gate-status" class="gate-status">Впишите имя и перетащите печать на поле «М. П.» (или нажмите на него на телефоне).</div>
         </div>
       </div>
 
@@ -159,123 +166,42 @@
   </section>
 
   <section id="desk-screen" class="desk-screen hidden">
-    <div class="room-bg-layer desk-bg-blur" aria-hidden="true"></div>
-    <div class="desk-lamp-glow" aria-hidden="true"></div>
+    <div id="desk-3d-mount" class="desk-3d-mount"></div>
 
-    <header class="desk-topbar">
-      <div class="desk-loc">
-        <span>КАБИНЕТ УЧЁТА // УРОВЕНЬ -2 • ГРК-01</span>
-        <span id="desk-clock" class="desk-clock">00:00:00</span>
+    <header class="desk-hud-top">
+      <div class="hud-left">
+        <span class="hud-loc">КАБИНЕТ УЧЁТА // УРОВЕНЬ -2 • ГРК-01</span>
+        <span id="desk-user-chip" class="hud-chip">СОТРУДНИК: ---</span>
+        <span id="desk-clock" class="hud-chip">00:00:00</span>
       </div>
-      <div class="desk-top-actions">
-        <button id="desk-sound-btn" type="button" class="desk-mini-btn">ЗВУК: ВКЛ</button>
-        <button id="desk-exit-btn" type="button" class="desk-mini-btn desk-mini-warn">СДАТЬ ПРОПУСК</button>
+      <div class="hud-right">
+        <button id="desk-lamp-btn" type="button" class="hud-btn">ЛАМПА: ВКЛ</button>
+        <button id="desk-ambient-btn" type="button" class="hud-btn">ГУЛ: ВКЛ</button>
+        <button id="desk-sound-btn" type="button" class="hud-btn">ЗВУК: ВКЛ</button>
+        <button id="desk-exit-btn" type="button" class="hud-btn hud-btn-warn">ВЫХОД</button>
       </div>
     </header>
 
-    <div class="desk-surface">
-      <div class="desk-mat">
-        <div class="desk-grid-top">
-          <button type="button" class="desk-obj obj-terminal" data-open="terminal">
-            <div class="mini-crt-case">
-              <div class="mini-crt-screen">
-                <div class="mini-crt-line">LARVINIA-OS v4.2</div>
-                <div class="mini-crt-line">&gt; ГОССОВЕТ / ФРАКЦИИ</div>
-                <div class="mini-crt-line">&gt; ПЛАН ГРК-01 / 320</div>
-                <div class="mini-crt-line">&gt; СЕКТОР ОМЕГА [ЗАКР.]</div>
-                <div class="mini-crt-cursor">_</div>
-              </div>
-              <div class="mini-crt-bar">
-                <span>ЛРВ-57</span>
-                <span class="mini-led"></span>
-              </div>
-            </div>
-            <div class="obj-tag">
-              <strong>ТЕРМИНАЛ / КПК ЛРВ-57</strong>
-              <span>Архив, фракции, карта, взлом</span>
-            </div>
-          </button>
-
-          <button type="button" class="desk-obj obj-radio" data-open="radio">
-            <div class="mini-radio-body">
-              <div class="mini-radio-grill" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="mini-radio-face">
-                <div class="mini-radio-scale">
-                  <span>88</span><span>96</span><span>104</span><span>108</span>
-                  <div class="mini-radio-needle"></div>
-                </div>
-                <div class="mini-radio-knobs">
-                  <span class="mini-knob"></span>
-                  <span class="mini-knob"></span>
-                  <span id="desk-radio-count" class="mini-radio-readout">0/4</span>
-                </div>
-              </div>
-            </div>
-            <div class="obj-tag">
-              <strong>РАДИОПОСТ «ВОЛНА-7»</strong>
-              <span>Поиск сигналов с поверхности</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="desk-grid-bottom">
-          <button type="button" class="desk-obj obj-charter" data-open="charter">
-            <div class="folder-body">
-              <div class="folder-tab">ДЕЛО № 00-У</div>
-              <div class="folder-cover">
-                <img src="assets/emblem.png" alt="" class="folder-emblem" onerror="this.style.display='none'">
-                <div class="folder-title">ВРЕМЕННЫЙ УСТАВ</div>
-                <div class="folder-sub">Федерального Управления Ларвинии</div>
-                <div class="folder-stamp">ДЕЙСТВУЮЩАЯ РЕДАКЦИЯ</div>
-              </div>
-            </div>
-            <div class="obj-tag">
-              <strong>ПАПКА «УСТАВ ФУЛ»</strong>
-              <span>6 глав • Режим и законы ГРК-01</span>
-            </div>
-          </button>
-
-          <button type="button" class="desk-obj obj-notebook" data-open="notebook">
-            <div class="nb-cover">
-              <div class="nb-spine"></div>
-              <div class="nb-face">
-                <div class="nb-label">
-                  <span>СЛУЖЕБНЫЙ БЛОКНОТ</span>
-                  <small>Записи дежурного архива</small>
-                </div>
-                <div class="nb-pen" aria-hidden="true"></div>
-              </div>
-            </div>
-            <div class="obj-tag">
-              <strong>БЛОКНОТ СОТРУДНИКА</strong>
-              <span>Личные записи и заметки</span>
-            </div>
-          </button>
-
-          <div class="desk-pass-card">
-            <div class="pass-top">ПРОПУСК ГРК-01</div>
-            <div class="pass-row">
-              <span>СОТРУДНИК</span>
-              <strong id="desk-user-name">---</strong>
-            </div>
-            <div class="pass-row">
-              <span>ДОПУСК</span>
-              <strong>КАТЕГОРИЯ «А»</strong>
-            </div>
-            <div class="pass-row">
-              <span>СЕКТОР ОМЕГА</span>
-              <strong id="desk-omega-status">ЗАБЛОКИРОВАН</strong>
-            </div>
-            <div class="pass-row">
-              <span>ПЕРЕХВАТЫ</span>
-              <strong id="desk-signals-status">0 ИЗ 4</strong>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div id="desk-hover-prompt" class="desk-hover-prompt">
+      НАЖМИТЕ НА ПРЕДМЕТ НА СТОЛЕ ИЛИ ВЫБЕРИТЕ РАЗДЕЛ ВНИЗУ
     </div>
+
+    <footer class="desk-hud-bottom">
+      <div class="quick-dock">
+        <button type="button" class="dock-btn" data-open="terminal">[1] ТЕРМИНАЛ</button>
+        <button type="button" class="dock-btn" data-open="reactor">[2] РЕАКТОР</button>
+        <button type="button" class="dock-btn" data-open="dispatches">[3] ДОНЕСЕНИЯ</button>
+        <button type="button" class="dock-btn" data-open="charter">[4] УСТАВ</button>
+        <button type="button" class="dock-btn" data-open="notebook">[5] БЛОКНОТ</button>
+        <button type="button" class="dock-btn" data-open="radio">[6] РАДИО</button>
+      </div>
+      <div class="desk-progress">
+        <span>ОМЕГА: <strong id="desk-omega-status">ЗАКРЫТ</strong></span>
+        <span>ЭФИР: <strong id="desk-signals-status">0/4</strong></span>
+        <span>СМЕНЫ: <strong id="desk-reactor-status">0/4</strong></span>
+        <span>ВИЗЫ: <strong id="desk-dispatch-status">0/10</strong></span>
+      </div>
+    </footer>
   </section>
 
   <div id="boot-overlay" class="boot-overlay hidden" aria-hidden="true">
@@ -289,6 +215,7 @@
       </div>
 
       <div class="crt-monitor">
+        <canvas id="crt-glsl-canvas" class="crt-glsl-canvas" aria-hidden="true"></canvas>
         <div class="crt-scanlines" aria-hidden="true"></div>
         <div class="crt-vignette" aria-hidden="true"></div>
 
@@ -296,7 +223,7 @@
           <div class="term-id-block">
             <img src="assets/emblem.png" alt="Герб ФУЛ" class="term-emblem" onerror="this.style.display='none'">
             <div>
-              <div class="term-sys">LARVINIA-OS v4.2 // ГОСУДАРСТВЕННЫЙ РЕЗЕРВНЫЙ КОМПЛЕКС 01</div>
+              <div class="term-sys">LARVINIA-OS v4.3 // ГОСУДАРСТВЕННЫЙ РЕЗЕРВНЫЙ КОМПЛЕКС 01</div>
               <div class="term-title">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ ЛАРВИНИИ — ТЕРМИНАЛ ЛРВ-57</div>
             </div>
           </div>
@@ -310,7 +237,7 @@
         <nav class="term-nav" aria-label="Разделы терминала">
           <button type="button" class="tab-btn active" data-tab="lore">[01] ГОСУДАРСТВО</button>
           <button type="button" class="tab-btn" data-tab="factions">[02] ФРАКЦИИ (6)</button>
-          <button type="button" class="tab-btn" data-tab="map">[03] СХЕМА ГРК-01</button>
+          <button type="button" class="tab-btn" data-tab="map">[03] 3D-СХЕМА ГРК-01</button>
           <button type="button" class="tab-btn" data-tab="population">[04] СОСТАВ (320)</button>
           <button type="button" class="tab-btn" data-tab="ministries">[05] ВЕДОМСТВА</button>
           <button type="button" class="tab-btn" data-tab="classified">[06] СЕКТОР ОМЕГА</button>
@@ -324,13 +251,36 @@
               <aside class="term-sidebar">
                 <div class="bar-label">== РЕЕСТР ОБЪЕДИНЕНИЙ [06] ==</div>
                 <div id="faction-nav" class="faction-nav"></div>
-                <div class="sidebar-footnote">Клавиши ↑ / ↓ для перебора досье</div>
+                <div class="sidebar-footnote">Клавиши ↑ / ↓ или нажатие для перебора</div>
               </aside>
               <div id="dossier-content" class="term-dossier" tabindex="0"></div>
             </div>
           </section>
 
-          <section id="tab-map" class="tab-panel"></section>
+          <section id="tab-map" class="tab-panel">
+            <div class="map3d-split">
+              <div class="map3d-left">
+                <div class="map3d-toolbar">
+                  <div id="map-floor-btns" class="floor-bar"></div>
+                  <div class="map-view-actions">
+                    <button id="map-labels-btn" type="button" class="floor-btn active">ПОДПИСИ: ВКЛ</button>
+                    <button id="map-autorotate-btn" type="button" class="floor-btn active">ВРАЩЕНИЕ: ВКЛ</button>
+                    <button id="map-resetcam-btn" type="button" class="floor-btn">СБРОС</button>
+                  </div>
+                </div>
+
+                <div id="bunker-3d-mount" class="bunker-3d-mount">
+                  <div class="map3d-hud-tl">ГРК-01 // 6 ЯРУСОВ • 24 СЕКТОРА • ГЛУБИНА ДО -104 М</div>
+                  <div class="map3d-hud-bl">ТЯНУТЬ: ВРАЩЕНИЕ • КОЛЕСО / ЩИПОК: ЗУМ • НАЖАТИЕ: СЕКТОР</div>
+                </div>
+
+                <div id="map-room-pills" class="map-room-pills"></div>
+              </div>
+
+              <aside id="map-room-dossier" class="map-info-pane"></aside>
+            </div>
+          </section>
+
           <section id="tab-population" class="tab-panel"></section>
           <section id="tab-ministries" class="tab-panel"></section>
           <section id="tab-classified" class="tab-panel"></section>
@@ -338,14 +288,14 @@
 
         <footer class="term-statusline">
           <span>ШЛЮЗ-01: ЗАКРЫТ</span>
-          <span>РАДИАЦИЯ ВНУТРИ: 0.02 мЗв/ч</span>
+          <span>ГЛУБИНА: 6 ЯРУСОВ (-104 м)</span>
           <span>ВНЕШНЯЯ СВЯЗЬ: НЕТ НЕСУЩЕЙ</span>
           <span>ШТАТ: 320</span>
         </footer>
       </div>
 
       <div class="crt-control-deck">
-        <div class="deck-plate">ТЕРМИНАЛ СВЯЗИ И УЧЁТА • МОД. ЛРВ-57</div>
+        <div class="deck-plate">ТЕРМИНАЛ СВЯЗИ И УЧЁТА • МОД. ЛРВ-57 • GLSL CRT</div>
         <div class="deck-buttons">
           <button id="theme-toggle" type="button" class="hw-btn">ЛЮМИНОФОР: ЗЕЛЁНЫЙ</button>
           <button id="sound-toggle" type="button" class="hw-btn">ДИНАМИК: ВКЛ</button>
@@ -356,10 +306,83 @@
     </div>
   </div>
 
+  <div id="reactor-view" class="overlay-view hidden">
+    <div class="reactor-shell">
+      <div class="reactor-hardware">
+        <div class="radio-top-strip">
+          <span>ЩИТ ЭНЕРГОУЗЛА ГРК-01 // ЯРУС -4 • РАСПРЕДЕЛЕНИЕ МОЩНОСТИ</span>
+          <button type="button" class="hw-btn hw-btn-back" data-close-view>НАЗАД НА СТОЛ</button>
+        </div>
+
+        <div id="reactor-scenario-tabs" class="reactor-scenario-tabs"></div>
+
+        <div class="reactor-summary-bar">
+          <div id="reactor-brief" class="reactor-brief"></div>
+          <div class="reactor-meter-box">
+            <div class="reactor-meter-head">
+              <span>НАГРУЗКА: <strong id="reactor-used-val">0</strong> / <strong id="reactor-max-val">100</strong> ЕД.</span>
+              <span id="reactor-status-badge" class="reactor-badge">БАЛАНС</span>
+            </div>
+            <div class="reactor-meter-track">
+              <div id="reactor-bar-fill" class="reactor-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="reactor-circuits-grid" class="reactor-circuits-grid"></div>
+
+        <div class="reactor-footer-bar">
+          <div id="reactor-feedback" class="reactor-feedback">Подберите нагрузку для всех 6 контуров выше порога аварии и не превышайте лимит реактора.</div>
+          <div class="reactor-footer-actions">
+            <button id="reactor-reset-btn" type="button" class="hw-btn">СБРОС КОНТУРОВ</button>
+            <button id="reactor-commit-btn" type="button" class="radio-lock-btn">УТВЕРДИТЬ РЕЖИМ СМЕНЫ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dispatches-view" class="overlay-view hidden">
+    <div class="dispatches-shell">
+      <div class="view-topbar">
+        <span>ЛОТОК СЛУЖЕБНЫХ ДОНЕСЕНИЙ // КАНЦЕЛЯРИЯ ГОССОВЕТА (<span id="dispatch-counter">0/10</span>)</span>
+        <div class="topbar-btn-group">
+          <button id="dispatch-reset-btn" type="button" class="close-paper-btn">[НАЧАТЬ ЗАНОВО]</button>
+          <button type="button" class="close-paper-btn" data-close-view>[НАЗАД НА СТОЛ]</button>
+        </div>
+      </div>
+
+      <div id="dispatch-metrics-bar" class="dispatch-metrics-bar"></div>
+
+      <div class="dispatch-workspace">
+        <div id="dispatch-card-area" class="dispatch-card-area"></div>
+
+        <aside class="dispatch-side">
+          <div class="dispatch-stamps-panel">
+            <div class="dispatch-side-head">РЕЗОЛЮЦИЯ КАНЦЕЛЯРИИ</div>
+            <div class="stamp-action-row">
+              <button id="dispatch-approve-btn" type="button" class="decision-stamp stamp-approve">ОДОБРИТЬ</button>
+              <button id="dispatch-reject-btn" type="button" class="decision-stamp stamp-reject">ОТКЛОНИТЬ</button>
+            </div>
+            <button id="dispatch-next-btn" type="button" class="dispatch-next-btn hidden">СЛЕДУЮЩЕЕ ДОНЕСЕНИЕ →</button>
+            <div id="dispatch-outcome-box" class="dispatch-outcome-box">
+              Изучите запрос ведомства и поставьте визу. Каждое решение меняет баланс комплекса.
+            </div>
+          </div>
+
+          <div class="dispatch-log-wrap">
+            <div class="dispatch-side-head">ЖУРНАЛ ПРИНЯТЫХ РЕШЕНИЙ</div>
+            <div id="dispatch-history-list" class="dispatch-history-list"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
   <div id="charter-view" class="overlay-view hidden">
     <div class="charter-shell">
       <div class="view-topbar">
-        <span>ПАПКА № 00-У // ВРЕМЕННЫЙ УСТАВ ФЕДЕРАЛЬНОГО УПРАВЛЕНИЯ ЛАРВИНИИ</span>
+        <span>ПАПКА № 00-У // ВРЕМЕННЫЙ УСТАВ ФЕДЕРАЛЬНОГО УПРАВЛЕНИЯ ЛАРВИНИИ (9 ГЛАВ)</span>
         <button type="button" class="close-paper-btn" data-close-view>[ЗАКРЫТЬ ПАПКУ]</button>
       </div>
       <div class="charter-workspace">
@@ -451,6 +474,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
