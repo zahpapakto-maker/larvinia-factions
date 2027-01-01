@@ -1,6 +1,17 @@
+import { getResidentsByShelterRoom, renderPortraitSVG } from "./residents.js";
+
 const SAVE_KEY = "ful_shelter_save_v2";
 const BASE_STAFF = 235;
 const BASE_CIVILIANS = 85;
+
+const ROOM_TO_MAP = {
+  reactor: { floorId: "L4", roomId: "reactor_core" },
+  water: { floorId: "L5", roomId: "deep_well" },
+  hydro: { floorId: "L3", roomId: "hydroponics" },
+  workshop: { floorId: "L4", roomId: "robot_bay" },
+  medbay: { floorId: "L2", roomId: "medbay" },
+  security: { floorId: "L0", roomId: "airlock_main" }
+};
 
 const DIFFICULTIES = {
   calm: { id: "calm", label: "СПОКОЙНЫЙ", drainMult: 0.65, incMult: 1.45, riskMod: -8 },
@@ -201,7 +212,13 @@ export class ShelterSimulator {
     this.onSound = options.onSound || (() => {});
     this.onUpdateProgress = options.onUpdateProgress || (() => {});
     this.onExpeditionChange = options.onExpeditionChange || (() => {});
+    this.onSlotsChange = options.onSlotsChange || (() => {});
+    this.onOpenResident = options.onOpenResident || (() => {});
+    this.onOpenMapRoom = options.onOpenMapRoom || (() => {});
+    this.onOpenReactor = options.onOpenReactor || null;
     this.isValentineMode = Boolean(options.isValentineMode);
+    this.reactorHazards = [];
+    this.reactorDamagedCount = 0;
     this.timerId = null;
     this.speed = 1;
     this.state = this._loadState();
@@ -246,7 +263,7 @@ export class ShelterSimulator {
       ],
       logs: [
         `СИСТЕМА УПРАВЛЕНИЯ ГРК-01 ЗАПУЩЕНА${prestige > 0 ? ` (РАСШИРЕНИЕ ×${prestige + 1})` : ""}.`,
-        "Назначайте смены, расчищайте завалы для новых отсеков и следите за ЧП."
+        "Назначайте смены, стройте модули (отображаются на 3D-карте) и следите за ЧП и реактором."
       ],
       rooms
     };
@@ -280,6 +297,12 @@ export class ShelterSimulator {
     if (this.timerId) this.render();
   }
 
+  setReactorStatus(hazards = [], healthMap = {}) {
+    this.reactorHazards = Array.isArray(hazards) ? hazards : [];
+    this.reactorDamagedCount = Object.values(healthMap || {}).filter((hp) => hp < 80).length;
+    if (this.timerId) this._updateReactorBanner();
+  }
+
   getSummary() {
     const avg = Math.round(
       (this.state.power + this.state.water + this.state.food + this.state.morale) / 4
@@ -290,6 +313,10 @@ export class ShelterSimulator {
       hasExpedition: Boolean(this.state.expedition),
       seasonId: SEASONS[this.state.seasonIdx]?.id || "normal"
     };
+  }
+
+  getSlots() {
+    return this.state.slots;
   }
 
   _countBuilding(id) {
@@ -435,6 +462,7 @@ export class ShelterSimulator {
     this.onSound("upgrade");
     this._pushLog(`Сектор ${slot.code} расчищен от завалов (−${slot.clearCost} дет.). Готов к застройке.`);
     this._saveState();
+    this.onSlotsChange(this.state.slots);
     this.render();
   }
 
@@ -450,8 +478,9 @@ export class ShelterSimulator {
     slot.state = "built";
     slot.building = bp.id;
     this.onSound("upgrade");
-    this._pushLog(`В секторе ${slot.code} построен модуль «${bp.name}» (−${bp.cost} дет.).`);
+    this._pushLog(`В секторе ${slot.code} построен модуль «${bp.name}» (−${bp.cost} дет.). Отображён на 3D-карте.`);
     this._saveState();
+    this.onSlotsChange(this.state.slots);
     this.render();
   }
 
@@ -546,6 +575,7 @@ export class ShelterSimulator {
     this.state.difficulty = keepDiff;
     this.onSound("upgrade");
     this._saveState();
+    this.onSlotsChange(this.state.slots);
     this.render();
   }
 
@@ -586,15 +616,17 @@ export class ShelterSimulator {
       this.state.d4cCooldown = Math.max(0, this.state.d4cCooldown - step);
     }
 
+    const reactorStress = 1 + this.reactorHazards.length * 0.25 + this.reactorDamagedCount * 0.08;
     const genBonus = Math.max(0.65, 1 - this._countBuilding("aux_gen") * 0.1);
     const totalLevels = Object.values(this.state.rooms).reduce((s, r) => s + r.level, 0);
-    this.state.power = clamp(this.state.power - (0.3 + totalLevels * 0.03) * diff.drainMult * season.powerDrain * genBonus * step, 0, 100);
-    this.state.water = clamp(this.state.water - 0.35 * diff.drainMult * season.waterDrain * step, 0, 100);
+    this.state.power = clamp(this.state.power - (0.3 + totalLevels * 0.03) * diff.drainMult * season.powerDrain * genBonus * reactorStress * step, 0, 100);
+    this.state.water = clamp(this.state.water - 0.35 * diff.drainMult * season.waterDrain * (this.reactorHazards.includes("water") ? 1.5 : 1) * step, 0, 100);
     this.state.food = clamp(this.state.food - 0.34 * diff.drainMult * season.foodDrain * step, 0, 100);
 
     const lowCount = [this.state.power, this.state.water, this.state.food].filter((v) => v < 25).length;
-    if (lowCount > 0) {
-      this.state.morale = clamp(this.state.morale - lowCount * 0.42 * diff.drainMult * step, 0, 100);
+    if (lowCount > 0 || this.reactorHazards.length > 0) {
+      const mDrain = (lowCount * 0.42 + this.reactorHazards.length * 0.2) * diff.drainMult * step;
+      this.state.morale = clamp(this.state.morale - mDrain, 0, 100);
     } else if (this.state.power > 65 && this.state.water > 65 && this.state.food > 65) {
       this.state.morale = clamp(this.state.morale + (0.14 + this._countBuilding("quarters") * 0.08) * step, 0, 100);
     }
@@ -654,6 +686,19 @@ export class ShelterSimulator {
     this.onUpdateProgress(this.getSummary());
     if (needsFullRender) this.render();
     else this._updateLiveBars();
+  }
+
+  _updateReactorBanner() {
+    const el = this.mount.querySelector("#sh-reactor-alert");
+    if (!el) return;
+    if (this.reactorHazards.length > 0 || this.reactorDamagedCount > 0) {
+      el.classList.remove("hidden");
+      el.innerHTML = `
+        <span>СВЯЗЬ С ЯРУСОМ -4: аварий контуров — ${this.reactorHazards.length}, повреждено узлов — ${this.reactorDamagedCount}. Повышенный расход ресурсов!</span>
+        ${this.onOpenReactor ? `<button type="button" class="sh-btn sh-btn-danger" data-sh-act="open-reactor">ОТКРЫТЬ ЩИТ РЕАКТОРА</button>` : ""}`;
+    } else {
+      el.classList.add("hidden");
+    }
   }
 
   _updateLiveBars() {
@@ -722,10 +767,23 @@ export class ShelterSimulator {
       this._triggerExpansion();
     } else if (act === "d4c") {
       this._triggerValentineProtocol();
+    } else if (act === "open-npc") {
+      this.onSound("click");
+      this.onOpenResident(btn.dataset.shNpc, roomId);
+    } else if (act === "open-map") {
+      const target = ROOM_TO_MAP[roomId];
+      if (target) {
+        this.onSound("switch");
+        this.onOpenMapRoom(target.roomId, target.floorId);
+      }
+    } else if (act === "open-reactor" && this.onOpenReactor) {
+      this.onSound("switch");
+      this.onOpenReactor();
     } else if (act === "reset") {
       this.state = this._defaultState(0);
       this._saveState();
       this.onExpeditionChange(false);
+      this.onSlotsChange(this.state.slots);
       this.onSound("switch");
       this.render();
     }
@@ -749,6 +807,17 @@ export class ShelterSimulator {
       const cap = this._roomCapacity(def, r);
       const upgCost = this._upgradeCost(r);
       const risk = this._rushRisk(r);
+      const crew = getResidentsByShelterRoom(def.id);
+
+      const crewHtml = crew.length
+        ? `<div class="mini-crew-strip">${crew
+            .map(
+              (npc) => `<button type="button" class="mini-crew-chip" data-sh-act="open-npc" data-sh-room="${def.id}" data-sh-npc="${npc.id}" title="${npc.role}">
+                ${renderPortraitSVG(npc, 26)}<span>${npc.name.split(" ")[0]}</span>
+              </button>`
+            )
+            .join("")}</div>`
+        : "";
 
       const incidentHtml = r.incident
         ? `
@@ -768,9 +837,13 @@ export class ShelterSimulator {
               <span class="sh-room-code">[${def.code}] ${def.floor} • МК-${r.level}</span>
               <h3>${def.name}</h3>
             </div>
-            <span class="sh-room-res">${def.resLabel}</span>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button type="button" class="sh-mini" data-sh-act="open-map" data-sh-room="${def.id}" title="Показать отсек на 3D-карте">3D</button>
+              <span class="sh-room-res">${def.resLabel}</span>
+            </div>
           </div>
           <div class="sh-room-desc">${def.desc}</div>
+          ${crewHtml}
           <div class="sh-staff-row">
             <span>СМЕНА: <strong>${r.staff} / ${cap}</strong></span>
             <div class="sh-staff-btns">
@@ -796,7 +869,7 @@ export class ShelterSimulator {
         return `
           <div class="sh-slot is-rubble">
             <div class="sh-slot-head"><strong>[${slot.code}] ЗАВАЛЕННЫЙ ОТСЕК</strong><span>ПОРОДА</span></div>
-            <p>Расчистите завал, чтобы построить дополнительный модуль бункера.</p>
+            <p>Расчистите завал, чтобы построить дополнительный модуль бункера на 3D-карте.</p>
             <button type="button" class="sh-btn" data-sh-act="clear-slot" data-sh-slot="${slot.id}" ${s.parts < slot.clearCost ? "disabled" : ""}>РАСЧИСТИТЬ (${slot.clearCost} дет.)</button>
           </div>`;
       }
@@ -834,6 +907,7 @@ export class ShelterSimulator {
       : "";
 
     this.mount.innerHTML = `
+      <div id="sh-reactor-alert" class="sh-reactor-alert hidden"></div>
       <div class="sh-top-bar">
         <div class="sh-meters">
           ${topMeters
@@ -880,7 +954,7 @@ export class ShelterSimulator {
       <div class="sh-main-grid">
         <div class="sh-left-col">
           <div class="sh-rooms-grid">${roomsHtml}</div>
-          <div class="sh-build-title">СТРОИТЕЛЬСТВО И РАСШИРЕНИЕ ОТСЕКОВ</div>
+          <div class="sh-build-title">СТРОИТЕЛЬСТВО И РАСШИРЕНИЕ ОТСЕКОВ (СИНХРОНИЗИРОВАНО С 3D-КАРТОЙ)</div>
           <div class="sh-slots-grid">${slotsHtml}</div>
         </div>
         <aside class="sh-log-pane">
@@ -889,9 +963,12 @@ export class ShelterSimulator {
         </aside>
       </div>
     `;
+
+    this._updateReactorBanner();
   }
 
   start() {
+    this.onSlotsChange(this.state.slots);
     this.render();
     if (this.timerId) return;
     this.timerId = setInterval(() => this._tick(0.25), 250);
